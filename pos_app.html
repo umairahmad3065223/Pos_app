@@ -870,6 +870,13 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
 
+    /* KITCHEN KOT FULL BOLD STYLING */
+    #kitchenKotContainer,
+    #kitchenKotContainer * {
+      font-weight: 900 !important;
+      color: #000000 !important;
+    }
+
     .invoice-banner {
       text-align: center;
       border-bottom: 1px dashed #000000;
@@ -998,6 +1005,14 @@
       font-weight: normal;
     }
 
+    #kitchenKotContainer .invoice-table th,
+    #kitchenKotContainer .invoice-table td,
+    #kitchenKotContainer .invoice-table th.qty-col,
+    #kitchenKotContainer .invoice-table td.qty-col {
+      font-weight: 900 !important;
+      font-size: 11px !important;
+    }
+
     .invoice-table .num { text-align: right; white-space: nowrap; }
 
     .invoice-summary {
@@ -1114,15 +1129,15 @@
       }
 
       /* Mode 1: Receipt & KOT Print Modes */
-      body:not(.print-qr-mode):not(.print-voucher-mode) #sectionEXPENSES,
-      body:not(.print-qr-mode):not(.print-voucher-mode) #sectionSTAFF,
-      body:not(.print-qr-mode):not(.print-voucher-mode) #sectionSETTINGS {
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) #sectionEXPENSES,
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) #sectionSTAFF,
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) #sectionSETTINGS {
         display: none !important;
       }
 
-      body:not(.print-qr-mode):not(.print-voucher-mode) .wrap,
-      body:not(.print-qr-mode):not(.print-voucher-mode) .dash-grid,
-      body:not(.print-qr-mode):not(.print-voucher-mode) .dash-grid > div {
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .wrap,
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .dash-grid,
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .dash-grid > div {
         display: block !important;
         width: 100% !important;
         max-width: 80mm !important;
@@ -1130,12 +1145,12 @@
         padding: 0 !important;
       }
 
-      body:not(.print-qr-mode):not(.print-voucher-mode) .dash-grid > div:first-child,
-      body:not(.print-qr-mode):not(.print-voucher-mode) .dash-grid > div:last-child > .box:not(#printableReceipt) {
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .dash-grid > div:first-child,
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .dash-grid > div:last-child > .box:not(#printableReceipt) {
         display: none !important;
       }
 
-      body:not(.print-qr-mode):not(.print-voucher-mode) #printableReceipt {
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) #printableReceipt {
         display: block !important;
         position: static !important;
         width: 80mm !important;
@@ -1148,14 +1163,14 @@
         box-shadow: none !important;
       }
 
-      body:not(.print-qr-mode):not(.print-voucher-mode) .dual-thermal-preview-stack {
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .dual-thermal-preview-stack {
         display: block !important;
         padding: 0 !important;
         margin: 0 !important;
         background: #ffffff !important;
       }
 
-      body:not(.print-qr-mode):not(.print-voucher-mode) .invoice-sheet {
+      body:not(.print-qr-mode):not(.print-voucher-mode):not(.print-expense-pdf-mode) .invoice-sheet {
         display: block !important;
         border: none !important;
         border-radius: 0 !important;
@@ -1225,6 +1240,22 @@
         font-family: "Consolas", "Courier New", monospace !important;
         font-size: 11px !important;
       }
+
+      /* Mode 4: Full Expenses PDF Report */
+      body.print-expense-pdf-mode #dashboardShell,
+      body.print-expense-pdf-mode .wrap {
+        display: none !important;
+      }
+      body.print-expense-pdf-mode #expensePdfReportHost {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Segoe UI", Arial, sans-serif !important;
+      }
     }
   </style>
 </head>
@@ -1232,6 +1263,9 @@
 
   <!-- HIDDEN THERMAL PRINT HOST FOR EXPENSE RECEIPT & STAFF PAYROLL SLIP -->
   <div id="voucherPrintHost" style="display:none;"></div>
+
+  <!-- HIDDEN FULL EXPENSES PDF REPORT HOST -->
+  <div id="expensePdfReportHost" style="display:none;"></div>
 
   <!-- PUBLIC CUSTOMER & WAITER MOBILE ORDERING PORTAL -->
   <div id="customerQrPortal">
@@ -1509,7 +1543,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <span id="navPosLabel">POS</span>
         </button>
-        <button id="navExpensesBtn" class="mini-nav-btn" onclick="switchSection('EXPENSES')" title="Daily Expenses & Net Profit">
+        <button id="navExpensesBtn" class="mini-nav-btn" onclick="switchSection('EXPENSES')" title="Expenses & Monthly Net Profit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           <span>Expenses</span>
         </button>
@@ -1541,31 +1575,31 @@
     </header>
 
     <div class="wrap">
-      <!-- SECTION 1: POS BILLING & OWNER SALES OVERVIEW -->
+      <!-- SECTION 1: POS BILLING & OWNER SALES OVERVIEW (CUMULATIVE UNTIL OWNER RESET) -->
       <div id="sectionPOS">
         <div class="summary-strip-6">
           <div class="metric-card">
-            <span>Today's Orders</span>
+            <span>Total Orders (Cumulative)</span>
             <strong id="mOrders">0</strong>
           </div>
           <div class="metric-card">
-            <span>Cash Received (Today)</span>
+            <span>Cash Received (Total)</span>
             <strong id="mCash">PKR 0.00</strong>
           </div>
           <div class="metric-card sky">
-            <span>Card Payment (Today)</span>
+            <span>Card Payment (Total)</span>
             <strong id="mCard">PKR 0.00</strong>
           </div>
           <div class="metric-card purple">
-            <span>Online Payment (Today)</span>
+            <span>Online Payment (Total)</span>
             <strong id="mOnline">PKR 0.00</strong>
           </div>
           <div class="metric-card red">
-            <span>Discount Given (Today)</span>
+            <span>Discount Given (Total)</span>
             <strong id="mDiscountToday">PKR 0.00</strong>
           </div>
           <div class="metric-card amber">
-            <span>Total Sales (Today)</span>
+            <span>Total Sales (Cumulative)</span>
             <strong id="mNet">PKR 0.00</strong>
           </div>
         </div>
@@ -1631,16 +1665,17 @@
               <div id="menuCards" class="menu-grid"></div>
             </div>
 
-            <!-- TODAY'S COMPLETED ORDERS & SALES LOG -->
+            <!-- COMPLETED ORDERS & SALES LOG (CUMULATIVE UNTIL OWNER RESET) -->
             <div class="box">
               <div class="box-head">
-                <h2>Today's Completed Orders &amp; Sales Log (Cash / Card / Online)</h2>
+                <h2>Completed Orders &amp; Sales Log (Cash / Card / Online — Cumulative)</h2>
               </div>
               <div class="table-scroll" style="max-height:360px; overflow-y:auto;">
                 <table>
                   <thead>
                     <tr>
                       <th>Order #</th>
+                      <th>Date</th>
                       <th>Customer</th>
                       <th>Table / Option</th>
                       <th>Payment</th>
@@ -1769,7 +1804,7 @@
               </div>
             </div>
 
-            <!-- SEPARATE FINAL BILL + SEPARATE KITCHEN KOT PREVIEW (NO AUTO PRINTER POPUP) -->
+            <!-- SEPARATE FINAL BILL + SEPARATE BOLD KITCHEN KOT PREVIEW -->
             <div class="box" id="printableReceipt">
               <div class="box-head no-print">
                 <h2>Final Bill &amp; Kitchen KOT (Print or Share on WhatsApp)</h2>
@@ -1793,8 +1828,8 @@
                   <p style="text-align:center; color:#475569; margin:12px 0; font-size:10px;">Click "Generate Bill" above to preview Final Bill here.</p>
                 </div>
 
-                <!-- 2. SEPARATE KITCHEN KOT TICKET -->
-                <span class="preview-label-pill no-print" style="background:#b45309;">2. Kitchen KOT Ticket</span>
+                <!-- 2. SEPARATE BOLD KITCHEN KOT TICKET -->
+                <span class="preview-label-pill no-print" style="background:#b45309;">2. Kitchen KOT Ticket (Bold)</span>
                 <div id="kitchenKotContainer" class="invoice-sheet">
                   <div class="kot-preview-header">KITCHEN KOT TICKET</div>
                   <p style="text-align:center; color:#475569; margin:10px 0; font-size:10px;">Kitchen ticket appears here when bill is generated.</p>
@@ -1815,11 +1850,11 @@
         </div>
       </div>
 
-      <!-- SECTION 2: DAILY EXPENSES & DAILY PROFIT SUMMARY (OWNER & ADMIN) -->
+      <!-- SECTION 2: EXPENSES, PDF EXPORT & MONTHLY PROFIT SUMMARY (NO DAILY SALES) -->
       <div id="sectionEXPENSES" style="display:none;">
         <div class="summary-strip">
           <div class="metric-card red">
-            <span>Selected Date Expenses</span>
+            <span>Today's Expenses</span>
             <strong id="expToday">PKR 0.00</strong>
           </div>
           <div class="metric-card amber">
@@ -1852,11 +1887,11 @@
                   <label for="expCategory">Category</label>
                   <select id="expCategory">
                     <option value="Vegetables & Grocery">Vegetables &amp; Grocery</option>
-                    <option value="Meat & Chicken">Meat &amp; Chicken</option>
-                    <option value="Dairy & Cheese">Dairy &amp; Cheese</option>
-                    <option value="Gas & Electricity">Gas &amp; Electricity</option>
-                    <option value="Packaging & Boxes">Packaging &amp; Boxes</option>
-                    <option value="Maintenance & Other">Maintenance &amp; Other</option>
+                    <option value="Meat & Chicken">Meat & Chicken</option>
+                    <option value="Dairy & Cheese">Dairy & Cheese</option>
+                    <option value="Gas & Electricity">Gas & Electricity</option>
+                    <option value="Packaging & Boxes">Packaging & Boxes</option>
+                    <option value="Maintenance & Other">Maintenance & Other</option>
                   </select>
                 </div>
                 <div>
@@ -1865,7 +1900,7 @@
                 </div>
                 <div>
                   <label for="expDate">Date</label>
-                  <input id="expDate" type="date" onchange="onExpenseDateFilterChange()" />
+                  <input id="expDate" type="date" onchange="renderExpenses()" />
                 </div>
               </div>
               <label for="expNote">Notes / Supplier Details (Optional)</label>
@@ -1875,10 +1910,11 @@
 
             <div class="box">
               <div class="box-head">
-                <h2>Restaurant Expenses History (Date-Wise Saved &amp; Printable)</h2>
+                <h2>Restaurant Expenses History (Date-Wise Saved, Printable &amp; PDF)</h2>
                 <div class="btn-group">
                   <input id="expFilterDate" type="date" style="width:auto; margin:0;" onchange="renderExpenses()" title="Filter History by Date" />
                   <button class="btn-outline btn-sm" onclick="clearExpenseDateFilter()">All Dates</button>
+                  <button class="btn-purple btn-sm" onclick="exportExpensesPdf()">Export Expenses PDF</button>
                 </div>
               </div>
               <div class="table-scroll">
@@ -1903,25 +1939,19 @@
           <div>
             <div class="box">
               <div class="box-head">
-                <h2>Daily Profit &amp; Deduction Summary (<span id="profitDateLabel">Today</span>)</h2>
+                <h2>Monthly Profit &amp; Deduction Summary</h2>
               </div>
-              <label for="profitLookupDate">Select Date for Daily Sales &amp; Expense Summary</label>
-              <input id="profitLookupDate" type="date" onchange="renderExpenses()" />
+              <label for="profitLookupMonth">Select Month for Summary</label>
+              <input id="profitLookupMonth" type="month" onchange="renderExpenses()" />
 
-              <div class="totals-box" id="liveProfitBox">
-                <div><span>Daily Total Sales (<span id="pDateText"></span>)</span><span id="pDailySales" style="color:var(--brand); font-weight:700;">PKR 0.00</span></div>
-                <div><span>Daily Expenses (<span id="pExpDateText"></span>)</span><span id="pDailyExpenses" style="color:var(--danger);">- PKR 0.00</span></div>
-                <div class="grand"><span>Daily Net Balance (Sales - Expenses)</span><span id="pDailyRemaining">PKR 0.00</span></div>
-              </div>
-
-              <div class="totals-box" style="margin-top:10px;">
-                <div><span>Monthly Total Sales</span><span id="pMonthlySales">PKR 0.00</span></div>
+              <div class="totals-box">
+                <div><span>Monthly Total Sales</span><span id="pMonthlySales" style="color:var(--brand); font-weight:700;">PKR 0.00</span></div>
                 <div><span>Paid Staff Salaries (Monthly)</span><span id="pSalaries" style="color:var(--danger);">- PKR 0.00</span></div>
                 <div><span>Monthly Total Expenses</span><span id="pMonthlyExpenses" style="color:var(--danger);">- PKR 0.00</span></div>
                 <div class="grand"><span>Monthly Net Profit</span><span id="pMonthlyRemaining">PKR 0.00</span></div>
               </div>
               <p class="sub" style="font-size:12px; color:var(--muted); margin:0;">
-                Daily expenses and daily sales are saved date-by-date in history, while Staff Salaries are tracked monthly.
+                All expenses and sales accumulate automatically across the month until reset by the Owner.
               </p>
             </div>
           </div>
@@ -2085,7 +2115,7 @@
         </div>
       </div>
 
-      <!-- SECTION 5: STAFF ATTENDANCE (PERMANENTLY LOCKED ONCE SUBMITTED • OWNER SYNCED) -->
+      <!-- SECTION 5: STAFF ATTENDANCE (LOCKED ON SUBMIT • OWNER MONTHLY RESET) -->
       <div id="sectionATTENDANCE" style="display:none;">
         <div class="summary-strip">
           <div class="metric-card sky">
@@ -2112,11 +2142,12 @@
             <div class="btn-group">
               <label for="attendanceDatePicker" style="margin:0; align-self:center; font-weight:700; color:var(--info);">Select Date:</label>
               <input id="attendanceDatePicker" type="date" style="width:auto; margin:0;" onchange="renderAttendanceSheet()" />
+              <button id="ownerResetAttendanceBtn" class="btn-red btn-sm" style="display:none;" onclick="resetMonthlyAttendanceOwnerOnly()">Reset Monthly Attendance (Owner Only)</button>
             </div>
           </div>
 
           <div id="attendanceLockBanner" class="edit-mode-banner" style="display:none; border-color:var(--danger); color:var(--danger); background:rgba(239,68,68,0.12);">
-            <span id="attendanceLockBannerText">Attendance for this date is SUBMITTED &amp; PERMANENTLY LOCKED. Neither Admin nor Owner can re-edit it.</span>
+            <span id="attendanceLockBannerText">Attendance for this date is SUBMITTED &amp; PERMANENTLY LOCKED.</span>
           </div>
 
           <div class="table-scroll">
@@ -2262,7 +2293,7 @@
                 <h2>Live 1-Second Cloud Sync (Mobile, Owner, Admin, Cashier &amp; Waiter)</h2>
               </div>
               <p class="sub" style="margin:0 0 10px; font-size:12px; color:var(--muted);">
-                Paste your <strong>Firebase Realtime Database URL</strong> below. Every sale, bill, attendance sheet, expense, and order updates across all mobile &amp; desktop devices within <strong>1 second</strong>.
+                Paste your <strong>Firebase Realtime Database URL</strong> below. Every sale, bill, menu update, cancelled invoice, attendance sheet, and expense updates across all mobile &amp; desktop devices within <strong>1 second</strong>.
               </p>
               <label for="firebaseUrlInput">Firebase Database URL</label>
               <input id="firebaseUrlInput" type="url" placeholder="https://your-project-id-default-rtdb.firebaseio.com" />
@@ -2276,13 +2307,13 @@
 
           <!-- RIGHT COLUMN OF SETTINGS -->
           <div>
-            <!-- SEARCH INVOICE BY INVOICE NUMBER OR CUSTOMER NAME + EDIT, REPRINT & CANCEL INVOICE -->
+            <!-- SEARCH INVOICE BY INVOICE NUMBER OR CUSTOMER NAME + EDIT, REPRINT & CANCEL INVOICE (CANCEL ADMIN ONLY) -->
             <div class="box" style="border-color: var(--info);">
               <div class="box-head">
                 <h2>Search Invoice (Edit, Reprint &amp; Cancel Invoice)</h2>
               </div>
               <p class="sub" style="margin:0 0 10px; font-size:12px; color:var(--muted);">
-                Search by <strong>Invoice Number</strong> (e.g. <strong>INV-20261128-000</strong> or <strong>000</strong>) OR by <strong>Customer Name</strong> — then <strong>Edit</strong>, <strong>Reprint</strong>, or <strong>Cancel</strong> the invoice.
+                Search by <strong>Invoice Number</strong> (e.g. <strong>INV-20261130-000</strong> or <strong>000</strong>) OR by <strong>Customer Name</strong>. <strong>Only Admin</strong> can cancel an invoice.
               </p>
               <div class="row-2">
                 <div>
@@ -2296,7 +2327,7 @@
               <div id="invoiceLookupResultArea" class="invoice-lookup-card" style="display:none;"></div>
             </div>
 
-            <!-- LOGIN SECURITY: 4-DIGIT PIN & PASSWORDS -->
+            <!-- LOGIN SECURITY: 4-DIGIT PIN & PASSWORDS (OWNER CREDENTIALS LOCKED FROM ADMIN) -->
             <div class="box" style="border-color: var(--accent);">
               <div class="box-head">
                 <h2>Login Security: 4-Digit PIN &amp; Passwords</h2>
@@ -2313,7 +2344,7 @@
 
               <label style="color:var(--accent); font-weight:700; margin-top:4px;">4-Digit Quick Login PINs</label>
               <div class="row-4">
-                <div>
+                <div id="ownerPinFieldWrap">
                   <label for="updOwnerPin" style="color:var(--purple); font-weight:700;">Owner 4-Digit PIN</label>
                   <input id="updOwnerPin" type="text" inputmode="numeric" maxlength="4" placeholder="Owner PIN" />
                 </div>
@@ -2333,7 +2364,7 @@
 
               <label style="color:var(--accent); font-weight:700; margin-top:4px;">Usernames</label>
               <div class="row-4">
-                <div>
+                <div id="ownerUserFieldWrap">
                   <label for="updOwnerUser" style="color:var(--purple); font-weight:700;">Owner Username</label>
                   <input id="updOwnerUser" type="text" placeholder="Owner user" />
                 </div>
@@ -2353,7 +2384,7 @@
 
               <label style="color:var(--accent); font-weight:700; margin-top:4px;">New Passwords &amp; Recovery PIN</label>
               <div class="row-4">
-                <div>
+                <div id="ownerPassFieldWrap">
                   <label for="updOwner" style="color:var(--purple); font-weight:700;">New Owner Pass</label>
                   <input id="updOwner" type="password" placeholder="Owner Pass" />
                 </div>
@@ -2384,7 +2415,7 @@
                 <h2>Quick Item Price Updater (By Code or Name)</h2>
               </div>
               <p class="sub" style="margin:0 0 10px; font-size:12px; color:var(--muted);">
-                Enter item <strong>Code</strong> (e.g. 001) or <strong>Name</strong> (e.g. Zinger Burger), type the new price, and update immediately.
+                Enter item <strong>Code</strong> (e.g. 001) or <strong>Name</strong> (e.g. Zinger Burger), type the new price, and update immediately across all devices.
               </p>
               <div class="row-2">
                 <div>
@@ -2414,7 +2445,7 @@
             <!-- ADD NEW MENU ITEM (ADMIN ONLY) -->
             <div class="box" id="adminPanel">
               <div class="box-head">
-                <h2>Add New Menu Item (Admin)</h2>
+                <h2>Add New Menu Item (Admin — Syncs Live to All Computers)</h2>
               </div>
               <div class="row-3">
                 <div>
@@ -2449,10 +2480,10 @@
             <!-- SYSTEM RESET (OWNER EXCLUSIVE ONLY) -->
             <div class="box" id="ownerResetBox" style="border-color: var(--danger); display:none;">
               <div class="box-head">
-                <h2 style="color:var(--danger);">Owner Exclusive: POS &amp; Expenses Reset</h2>
+                <h2 style="color:var(--danger);">Owner Exclusive: POS &amp; Expenses Monthly Reset</h2>
               </div>
               <p class="sub" style="margin:0 0 10px; font-size:12px; color:var(--muted);">
-                <strong>Owner Control Only:</strong> Clears all POS sales, Today's Orders, Order Type Analytics, order numbers (#000), and Expenses records permanently. <strong>Staff, Attendance &amp; Loyalty records remain safe.</strong>
+                <strong>Owner Control Only:</strong> Clears all POS sales, Cumulative Totals (Orders, Cash, Card, Online, Discount, Sales), Order Type Analytics, order numbers (#000), and Expenses records permanently. <strong>Staff, Attendance &amp; Loyalty records remain safe.</strong>
               </p>
               <div class="btn-group">
                 <button type="button" class="btn-red" id="wipeBtn" onclick="wipeSalesData()">Reset POS &amp; Expenses Data</button>
@@ -2479,7 +2510,7 @@
     };
 
     const DB = {
-      MENU: "ahb_pos_menu_v6",
+      MENU: "ahb_pos_menu_v7",
       SALES: "ahb_pos_sales_v4",
       ORDER_SEQ: "ahb_pos_order_seq_v4",
       PASS: "ahb_pos_pass_v4",
@@ -2682,6 +2713,38 @@
       code: formatCode(idx + 1)
     }));
 
+    function ensureColdDrinksPresent(menuArr) {
+      const list = Array.isArray(menuArr) ? [...menuArr] : [...starterMenu];
+      const coldDrinkDefaults = starterMenu.filter(i => i.category === "Cold Drinks");
+      let maxId = list.length ? Math.max(...list.map(i => Number(i.id) || 0)) : 0;
+      coldDrinkDefaults.forEach(cd => {
+        const exists = list.some(m => m.name.toLowerCase() === cd.name.toLowerCase());
+        if (!exists) {
+          maxId += 1;
+          list.push({ ...cd, id: maxId, code: formatCode(maxId) });
+        }
+      });
+      return list;
+    }
+
+    function mergeMenuItems(localMenu, remoteMenu) {
+      const map = new Map();
+      [...(localMenu || []), ...(remoteMenu || [])].forEach(it => {
+        if (!it || !it.name) return;
+        const key = it.name.toLowerCase().trim();
+        const prev = map.get(key);
+        if (!prev) {
+          map.set(key, { ...it });
+        } else {
+          // Prefer whichever entry was updated more recently
+          const prevTs = Number(prev.updatedAt || 0);
+          const curTs = Number(it.updatedAt || 0);
+          map.set(key, curTs >= prevTs ? { ...prev, ...it } : prev);
+        }
+      });
+      return ensureColdDrinksPresent(Array.from(map.values()));
+    }
+
     function isPizzaMenuItem(menuOrBillItem) {
       if (!menuOrBillItem) return false;
       const cat = String(menuOrBillItem.category || "").toLowerCase().trim();
@@ -2734,16 +2797,8 @@
     if (!auth.LOGIN_MODE) auth.LOGIN_MODE = "BOTH";
     if (!auth.RECOVERY_PIN) auth.RECOVERY_PIN = "7860";
 
-    let items = JSON.parse(localStorage.getItem(DB.MENU)) || starterMenu;
-    // Ensure Cold Drinks category is always present if upgrading from an older menu cache
-    if (!items.some(i => i.category === "Cold Drinks")) {
-      const coldDrinkDefaults = starterMenu.filter(i => i.category === "Cold Drinks");
-      let maxId = items.length ? Math.max(...items.map(i => i.id)) : 0;
-      coldDrinkDefaults.forEach(cd => {
-        maxId += 1;
-        items.push({ ...cd, id: maxId, code: formatCode(maxId) });
-      });
-    }
+    let rawStoredMenu = JSON.parse(localStorage.getItem(DB.MENU)) || JSON.parse(localStorage.getItem("ahb_pos_menu_v6")) || starterMenu;
+    let items = ensureColdDrinksPresent(rawStoredMenu);
 
     let orders = JSON.parse(localStorage.getItem(DB.SALES)) || [];
     let orderCounter = localStorage.getItem(DB.ORDER_SEQ) !== null ? Number(localStorage.getItem(DB.ORDER_SEQ)) : 0;
@@ -2791,6 +2846,7 @@
     let isCloudSyncLocked = false;
     let lastAlertCount = 0;
     let lastKnownOrderCount = orders.length;
+    let lastResetEpoch = 0;
 
     if (localStorage.getItem(DB.THEME) === "light") {
       document.body.classList.add("light-theme");
@@ -2921,6 +2977,10 @@
       return `${y}-${m}-${day}`;
     }
 
+    function getCurrentMonthIso() {
+      return getTodayIso().slice(0, 7);
+    }
+
     function updateOrderBadge() {
       const badge = document.getElementById("currentOrderBadge");
       if (!badge) return;
@@ -2967,10 +3027,27 @@
 
     function mergeOrdersByUniqueKey(localArr, remoteArr) {
       const map = new Map();
-      [...(remoteArr || []), ...(localArr || [])].forEach(o => {
+      // Put local first, then remote overrides with latest cancelled/edited state
+      (localArr || []).forEach(o => {
         if (!o) return;
         const key = o.uid || `${o.orderNumber}_${o.timestamp}_${o.total}`;
         map.set(key, o);
+      });
+      (remoteArr || []).forEach(o => {
+        if (!o) return;
+        const key = o.uid || `${o.orderNumber}_${o.timestamp}_${o.total}`;
+        const existing = map.get(key);
+        if (!existing) {
+          map.set(key, o);
+        } else {
+          // Preserve cancelled or newer edit state across devices
+          const merged = { ...existing, ...o };
+          if (existing.cancelled || o.cancelled) {
+            merged.cancelled = true;
+            merged.cancelledAt = o.cancelledAt || existing.cancelledAt;
+          }
+          map.set(key, merged);
+        }
       });
       return Array.from(map.values());
     }
@@ -2978,7 +3055,22 @@
     function applyCloudSnapshot(data) {
       if (!data) return;
 
-      if (Array.isArray(data.items) && data.items.length) items = data.items;
+      const incomingResetEpoch = Number(data.resetEpoch || 0);
+      if (incomingResetEpoch > lastResetEpoch) {
+        lastResetEpoch = incomingResetEpoch;
+        orders = [];
+        orderCounter = 0;
+        expensesList = [];
+        expenseCounter = 0;
+        tableOrderQueue = [];
+        waiterCallQueue = [];
+        dismissedOrderIds = [];
+      }
+
+      if (Array.isArray(data.items) && data.items.length) {
+        items = mergeMenuItems(items, data.items);
+      }
+
       if (Array.isArray(data.orders)) {
         orders = data.orders.length === 0 ? [] : mergeOrdersByUniqueKey(orders, data.orders);
       } else if (data.resetEpoch) {
@@ -3012,7 +3104,11 @@
       }
       if (Array.isArray(data.staffList)) staffList = data.staffList;
       if (data.attendanceRecords && typeof data.attendanceRecords === "object") {
-        attendanceRecords = { ...attendanceRecords, ...data.attendanceRecords };
+        if (data.attendanceResetEpoch && data.attendanceResetEpoch > (attendanceRecords._resetEpoch || 0)) {
+          attendanceRecords = { ...data.attendanceRecords, _resetEpoch: data.attendanceResetEpoch };
+        } else {
+          attendanceRecords = { ...attendanceRecords, ...data.attendanceRecords };
+        }
       }
       if (Array.isArray(data.loyaltyList)) loyaltyList = data.loyaltyList;
       if (typeof data.loyaltyCounter === "number") {
@@ -3051,6 +3147,9 @@
       renderLiveWaiterCalls();
       renderLiveTableOrders();
       renderOrderAnalytics();
+      if (document.getElementById("invoiceSearchInput")?.value) {
+        lookupInvoiceByNumberOrName();
+      }
       if (isWaiterPortalMode) {
         renderCustomerCategories();
         renderCustomerMenu();
@@ -3116,34 +3215,42 @@
             const checkRes = await fetch(`${cloudBaseUrl}/ahb_pos_data.json?t=${Date.now()}`, { cache: "no-store" });
             if (checkRes.ok) {
               const existingRemote = await checkRes.json();
-              if (existingRemote && Array.isArray(existingRemote.orders)) {
-                orders = mergeOrdersByUniqueKey(orders, existingRemote.orders);
+              if (existingRemote) {
+                if (Array.isArray(existingRemote.items) && existingRemote.items.length) {
+                  items = mergeMenuItems(items, existingRemote.items);
+                }
+                if (Array.isArray(existingRemote.orders)) {
+                  orders = mergeOrdersByUniqueKey(orders, existingRemote.orders);
+                }
+                if (typeof existingRemote.orderCounter === "number" && existingRemote.orderCounter > orderCounter) {
+                  orderCounter = existingRemote.orderCounter;
+                }
+                if (typeof existingRemote.expenseCounter === "number" && existingRemote.expenseCounter > expenseCounter) {
+                  expenseCounter = existingRemote.expenseCounter;
+                }
+                if (existingRemote.attendanceRecords) {
+                  attendanceRecords = { ...existingRemote.attendanceRecords, ...attendanceRecords };
+                }
+                if (Array.isArray(existingRemote.tableOrderQueue)) {
+                  const mergedQ = [...tableOrderQueue];
+                  existingRemote.tableOrderQueue.forEach(rq => {
+                    if (!dismissedOrderIds.includes(rq.id) && !mergedQ.some(lq => lq.id === rq.id)) {
+                      mergedQ.push(rq);
+                    }
+                  });
+                  tableOrderQueue = mergedQ;
+                }
+                saveLocalCache();
               }
-              if (existingRemote && typeof existingRemote.orderCounter === "number" && existingRemote.orderCounter > orderCounter) {
-                orderCounter = existingRemote.orderCounter;
-              }
-              if (existingRemote && typeof existingRemote.expenseCounter === "number" && existingRemote.expenseCounter > expenseCounter) {
-                expenseCounter = existingRemote.expenseCounter;
-              }
-              if (existingRemote && existingRemote.attendanceRecords) {
-                attendanceRecords = { ...existingRemote.attendanceRecords, ...attendanceRecords };
-              }
-              if (existingRemote && Array.isArray(existingRemote.tableOrderQueue)) {
-                const mergedQ = [...tableOrderQueue];
-                existingRemote.tableOrderQueue.forEach(rq => {
-                  if (!dismissedOrderIds.includes(rq.id) && !mergedQ.some(lq => lq.id === rq.id)) {
-                    mergedQ.push(rq);
-                  }
-                });
-                tableOrderQueue = mergedQ;
-              }
-              saveLocalCache();
             }
           } catch (e) {}
         }
 
         const cleanQueue = tableOrderQueue.filter(q => !dismissedOrderIds.includes(q.id));
         const cleanCalls = waiterCallQueue.filter(c => !dismissedOrderIds.includes(c.id));
+        const epochNow = forceOverwrite ? Date.now() : lastResetEpoch;
+        if (forceOverwrite) lastResetEpoch = epochNow;
+
         const payload = {
           items,
           orders,
@@ -3151,6 +3258,7 @@
           auth,
           staffList,
           attendanceRecords,
+          attendanceResetEpoch: attendanceRecords._resetEpoch || 0,
           loyaltyList,
           loyaltyCounter,
           expensesList,
@@ -3158,7 +3266,7 @@
           tableOrderQueue: cleanQueue,
           waiterCallQueue: cleanCalls,
           dismissedOrderIds: dismissedOrderIds.slice(-300),
-          resetEpoch: forceOverwrite ? Date.now() : undefined,
+          resetEpoch: epochNow,
           updatedAt: Date.now()
         };
         const res = await fetch(`${cloudBaseUrl}/ahb_pos_data.json`, {
@@ -3446,7 +3554,7 @@
       });
     }
 
-    /* SEARCH INVOICE BY INVOICE NUMBER OR CUSTOMER NAME + EDIT, REPRINT & CANCEL INVOICE */
+    /* SEARCH INVOICE BY INVOICE NUMBER OR CUSTOMER NAME + EDIT, REPRINT & CANCEL INVOICE (CANCEL ADMIN ONLY) */
     function lookupInvoiceByNumberOrName() {
       const q = (document.getElementById("invoiceSearchInput").value || "").trim().toLowerCase();
       const resultBox = document.getElementById("invoiceLookupResultArea");
@@ -3489,12 +3597,13 @@
           ? `<span class="status-pill pill-cancelled" style="margin-left:6px;">CANCELLED</span>`
           : `<span class="status-pill pill-paid" style="margin-left:6px;">ACTIVE</span>`;
 
+        // Cancel button strictly restricted to ADMIN only (removed from Cashier and Owner)
         const actionBtns = role !== "OWNER"
           ? `
             <div class="btn-group">
               ${!isCancelled ? `<button class="btn-amber btn-sm" onclick="editFoundInvoice('${keyId}')">Edit Invoice</button>` : ""}
               <button class="btn-sky btn-sm" onclick="reprintFoundInvoice('${keyId}')">Reprint</button>
-              ${!isCancelled ? `<button class="btn-red btn-sm" onclick="cancelFoundInvoice('${keyId}')">Cancel Invoice</button>` : ""}
+              ${(!isCancelled && role === "ADMIN") ? `<button class="btn-red btn-sm" onclick="cancelFoundInvoice('${keyId}')">Cancel Invoice</button>` : ""}
             </div>
           `
           : "";
@@ -3537,11 +3646,15 @@
     }
 
     async function cancelFoundInvoice(uidOrOrderNo) {
-      if (role === "OWNER") return;
+      if (role !== "ADMIN") {
+        alert("Only Admin can cancel an invoice.");
+        return;
+      }
       const found = orders.find(o => o.uid === uidOrOrderNo || o.orderNumber === uidOrOrderNo);
       if (!found || found.cancelled) return;
-      if (!confirm(`Cancel Invoice ${found.invoiceNumber || found.orderNumber} (Order #${found.orderNumber})? It will be deducted from Today's Sales.`)) return;
+      if (!confirm(`Cancel Invoice ${found.invoiceNumber || found.orderNumber} (Order #${found.orderNumber})? It will be deducted from Total Sales across all devices.`)) return;
 
+      isCloudSyncLocked = true;
       found.cancelled = true;
       found.cancelledAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
@@ -3633,11 +3746,11 @@
       const kotRowsHtml = billedLines.length
         ? billedLines.map(item => `
             <tr class="kot-item">
-              <td>[${item.code || ""}] ${item.name}</td>
-              <td class="qty-col">x${item.qty}</td>
+              <td style="font-weight:900;">[${item.code || ""}] ${item.name}</td>
+              <td class="qty-col" style="font-weight:900;">x${item.qty}</td>
             </tr>
           `).join("")
-        : `<tr><td colspan="2">Order #${dataObj.orderNumber}</td></tr>`;
+        : `<tr><td colspan="2" style="font-weight:900;">Order #${dataObj.orderNumber}</td></tr>`;
 
       const tableLineHtml = (dataObj.tableNumber && dataObj.tableNumber !== "No Table")
         ? `<div><strong>Table:</strong> ${dataObj.tableNumber}</div>`
@@ -3717,29 +3830,32 @@
         </div>
       `;
 
+      // 100% BOLD KITCHEN KOT TICKET
       const kitchenPrintHtml = `
-        <div class="kot-header">KITCHEN KOT • ORDER #${dataObj.orderNumber}</div>
-        ${deliveryTimeBoxHtml}
-        <div class="kot-meta line-dash">
-          <div>Invoice: ${invoiceNumber}</div>
-          <div>Service: ${dataObj.orderType || "Dine-In"}</div>
-          <div>Table: ${dataObj.tableNumber || "No Table"}</div>
-          ${dataObj.deliveryTime ? `<div>DELIVERY TIME: ${dataObj.deliveryTime}</div>` : ""}
-          <div>Customer: ${dataObj.customer || "Walk-in"}</div>
-          <div>Date: ${dateOnlyStr}</div>
-          <div>Time: ${timeOnlyStr}</div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>ITEM TO PREPARE</th>
-              <th class="qty-col">QTY</th>
-            </tr>
-          </thead>
-          <tbody>${kotRowsHtml}</tbody>
-        </table>
-        <div class="center bold" style="margin-top:6px; font-size:11px;">
-          --- ARHAM HUNGER BOX KITCHEN ---
+        <div class="kot-full-bold">
+          <div class="kot-header">KITCHEN KOT • ORDER #${dataObj.orderNumber}</div>
+          ${deliveryTimeBoxHtml}
+          <div class="kot-meta line-dash">
+            <div><strong>Invoice: ${invoiceNumber}</strong></div>
+            <div><strong>Service: ${dataObj.orderType || "Dine-In"}</strong></div>
+            <div><strong>Table: ${dataObj.tableNumber || "No Table"}</strong></div>
+            ${dataObj.deliveryTime ? `<div><strong>DELIVERY TIME: ${dataObj.deliveryTime}</strong></div>` : ""}
+            <div><strong>Customer: ${dataObj.customer || "Walk-in"}</strong></div>
+            <div><strong>Date: ${dateOnlyStr}</strong></div>
+            <div><strong>Time: ${timeOnlyStr}</strong></div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="font-weight:900;">ITEM TO PREPARE</th>
+                <th class="qty-col" style="font-weight:900;">QTY</th>
+              </tr>
+            </thead>
+            <tbody>${kotRowsHtml}</tbody>
+          </table>
+          <div class="center bold" style="margin-top:6px; font-size:11.5px; font-weight:900;">
+            --- ARHAM HUNGER BOX KITCHEN ---
+          </div>
         </div>
       `;
 
@@ -3804,7 +3920,7 @@
       document.getElementById("kitchenKotContainer").innerHTML = `
         <div class="kot-preview-header">KITCHEN KOT • ORDER #${dataObj.orderNumber}</div>
         ${deliveryTimeBoxHtml}
-        <div class="invoice-meta-grid" style="font-weight:800;">
+        <div class="invoice-meta-grid" style="font-weight:900;">
           <div>Invoice: ${invoiceNumber}</div>
           <div>Service: ${dataObj.orderType || "Dine-In"}</div>
           <div>Table: ${dataObj.tableNumber || "No Table"}</div>
@@ -4546,7 +4662,7 @@
     }
 
     function printTableQrPoster() {
-      document.body.classList.remove("print-both-mode", "print-bill-only", "print-kot-only", "print-voucher-mode");
+      document.body.classList.remove("print-both-mode", "print-bill-only", "print-kot-only", "print-voucher-mode", "print-expense-pdf-mode");
       document.body.classList.add("print-qr-mode");
       window.print();
       setTimeout(() => document.body.classList.remove("print-qr-mode"), 400);
@@ -4673,10 +4789,16 @@
       padding: 0;
       border: none;
     }
+    /* FULL BOLD KITCHEN KOT PRINT RULES */
+    .kot-full-bold,
+    .kot-full-bold * {
+      font-weight: 900 !important;
+      color: #000000 !important;
+    }
     .kot-header { font-size: 15px; font-weight: 900; text-align: center; border: 2px solid #000; padding: 3px; margin-bottom: 5px; }
     .kot-meta { font-size: 12px; font-weight: 900; line-height: 1.4; }
-    .kot-item td { font-size: 12.5px; font-weight: 900; padding: 5px 2px; border-bottom: 1px dashed #000; }
-    .kot-item td.qty-col { font-weight: normal; }
+    .kot-item td { font-size: 12.5px; font-weight: 900 !important; padding: 5px 2px; border-bottom: 1px dashed #000; }
+    .kot-item td.qty-col { font-weight: 900 !important; }
   </style>
 </head>
 <body>
@@ -4726,7 +4848,7 @@
           }
         }
       } else {
-        document.body.classList.remove("print-qr-mode", "print-voucher-mode", "print-both-mode", "print-bill-only", "print-kot-only");
+        document.body.classList.remove("print-qr-mode", "print-voucher-mode", "print-expense-pdf-mode", "print-both-mode", "print-bill-only", "print-kot-only");
         if (mode === "BILL_ONLY") {
           document.body.classList.add("print-bill-only");
         } else if (mode === "KOT_ONLY") {
@@ -4766,7 +4888,7 @@
       } else {
         const host = document.getElementById("voucherPrintHost");
         host.innerHTML = innerHtml;
-        document.body.classList.remove("print-qr-mode", "print-both-mode", "print-bill-only", "print-kot-only");
+        document.body.classList.remove("print-qr-mode", "print-expense-pdf-mode", "print-both-mode", "print-bill-only", "print-kot-only");
         document.body.classList.add("print-voucher-mode");
         window.print();
         setTimeout(() => {
@@ -4774,6 +4896,74 @@
           host.innerHTML = "";
         }, 400);
       }
+    }
+
+    /* EXPORT EXPENSES PDF REPORT */
+    function exportExpensesPdf() {
+      const filterDate = document.getElementById("expFilterDate")?.value || "";
+      const visibleExpenses = filterDate
+        ? expensesList.filter(e => e.date === filterDate)
+        : expensesList;
+
+      if (visibleExpenses.length === 0) {
+        alert("No expenses found to export to PDF.");
+        return;
+      }
+
+      const grandExpTotal = visibleExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const rowsHtml = visibleExpenses.map((exp, idx) => {
+        const invLabel = exp.expenseInvoiceNo || buildExpenseInvoiceNumber(exp.date, idx);
+        return `
+          <tr>
+            <td style="border:1px solid #333; padding:6px;">${invLabel}</td>
+            <td style="border:1px solid #333; padding:6px;">${exp.date}</td>
+            <td style="border:1px solid #333; padding:6px;"><b>${exp.title}</b></td>
+            <td style="border:1px solid #333; padding:6px;">${exp.category}</td>
+            <td style="border:1px solid #333; padding:6px;">${exp.note || "-"}</td>
+            <td style="border:1px solid #333; padding:6px; text-align:right;">PKR ${Number(exp.amount).toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const reportHtml = `
+        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:20px;">${RESTAURANT_INFO.name} — EXPENSES REPORT</h2>
+          <p style="margin:4px 0; font-size:12px;">${RESTAURANT_INFO.addressLine1} ${RESTAURANT_INFO.addressLine2} | Ph: ${RESTAURANT_INFO.phone}</p>
+          <p style="margin:4px 0; font-size:12px;"><strong>Filter:</strong> ${filterDate ? filterDate : "All Recorded Dates"} &nbsp;|&nbsp; <strong>Printed On:</strong> ${new Date().toLocaleString()}</p>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:14px;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="border:1px solid #333; padding:6px; text-align:left;">Expense Inv #</th>
+              <th style="border:1px solid #333; padding:6px; text-align:left;">Date</th>
+              <th style="border:1px solid #333; padding:6px; text-align:left;">Description</th>
+              <th style="border:1px solid #333; padding:6px; text-align:left;">Category</th>
+              <th style="border:1px solid #333; padding:6px; text-align:left;">Notes</th>
+              <th style="border:1px solid #333; padding:6px; text-align:right;">Amount (PKR)</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr style="background:#f8fafc; font-weight:bold; font-size:13px;">
+              <td colspan="5" style="border:1px solid #333; padding:8px; text-align:right;">TOTAL EXPENSES:</td>
+              <td style="border:1px solid #333; padding:8px; text-align:right;">PKR ${grandExpTotal.toFixed(2)}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div style="text-align:center; font-size:11px; color:#333; margin-top:16px;">
+          ${RESTAURANT_INFO.devCredit} | ${RESTAURANT_INFO.devContact}
+        </div>
+      `;
+
+      const host = document.getElementById("expensePdfReportHost");
+      host.innerHTML = reportHtml;
+      document.body.classList.remove("print-qr-mode", "print-voucher-mode", "print-both-mode", "print-bill-only", "print-kot-only");
+      document.body.classList.add("print-expense-pdf-mode");
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove("print-expense-pdf-mode");
+        host.innerHTML = "";
+      }, 500);
     }
 
     async function testDualThermalPrint() {
@@ -4883,10 +5073,12 @@
         const vIdx = Number(varVal);
         quickMatchedItem.variants[vIdx].price = newPrice;
         if (vIdx === 0) quickMatchedItem.price = newPrice;
+        quickMatchedItem.updatedAt = Date.now();
         statusEl.style.color = "var(--brand)";
         statusEl.textContent = `Updated [${quickMatchedItem.code}] ${quickMatchedItem.name} (${quickMatchedItem.variants[vIdx].label}) to PKR ${newPrice}!`;
       } else {
         quickMatchedItem.price = newPrice;
+        quickMatchedItem.updatedAt = Date.now();
         statusEl.style.color = "var(--brand)";
         statusEl.textContent = `Updated [${quickMatchedItem.code}] ${quickMatchedItem.name} price to PKR ${newPrice}!`;
       }
@@ -5073,6 +5265,15 @@
       const quickPriceBox = document.getElementById("quickPriceUpdaterBox");
       const adminPanel = document.getElementById("adminPanel");
       const ownerResetBox = document.getElementById("ownerResetBox");
+      const ownerResetAttBtn = document.getElementById("ownerResetAttendanceBtn");
+
+      // Owner credentials in Settings: ONLY Owner can edit Owner Username, Password & PIN
+      const ownerPinWrap = document.getElementById("ownerPinFieldWrap");
+      const ownerUserWrap = document.getElementById("ownerUserFieldWrap");
+      const ownerPassWrap = document.getElementById("ownerPassFieldWrap");
+      if (ownerPinWrap) ownerPinWrap.style.display = isOwner ? "block" : "none";
+      if (ownerUserWrap) ownerUserWrap.style.display = isOwner ? "block" : "none";
+      if (ownerPassWrap) ownerPassWrap.style.display = isOwner ? "block" : "none";
 
       if (isOwner) {
         posDashGrid.style.gridTemplateColumns = "1fr";
@@ -5084,6 +5285,7 @@
         if (quickPriceBox) quickPriceBox.style.display = "none";
         if (adminPanel) adminPanel.style.display = "none";
         if (ownerResetBox) ownerResetBox.style.display = "block";
+        if (ownerResetAttBtn) ownerResetAttBtn.style.display = "inline-block";
       } else {
         posDashGrid.style.gridTemplateColumns = "";
         posMenuBox.style.display = "block";
@@ -5092,6 +5294,7 @@
         if (quickPriceBox) quickPriceBox.style.display = "block";
         if (adminPanel) adminPanel.style.display = "block";
         if (ownerResetBox) ownerResetBox.style.display = "none";
+        if (ownerResetAttBtn) ownerResetAttBtn.style.display = "none";
       }
     }
 
@@ -5124,8 +5327,8 @@
       const todayIso = getTodayIso();
       const expDateEl = document.getElementById("expDate");
       if (expDateEl) expDateEl.value = todayIso;
-      const profitDateEl = document.getElementById("profitLookupDate");
-      if (profitDateEl) profitDateEl.value = todayIso;
+      const profitMonthEl = document.getElementById("profitLookupMonth");
+      if (profitMonthEl) profitMonthEl.value = getCurrentMonthIso();
       const attDateEl = document.getElementById("attendanceDatePicker");
       if (attDateEl) attDateEl.value = todayIso;
 
@@ -5185,703 +5388,22 @@
       if (sec === "STAFF") renderStaff();
       if (sec === "ATTENDANCE") renderAttendanceSheet();
       if (sec === "SETTINGS") {
-        renderOrderAnalytics();
-        generateTableQrCode();
         loadPeripheralUi();
-        document.getElementById("loginModeSettingSelect").value = auth.LOGIN_MODE || "BOTH";
-        document.getElementById("updOwnerPin").value = "";
-        document.getElementById("updAdminPin").value = "";
-        document.getElementById("updCashierPin").value = "";
-        document.getElementById("updWaiterPin").value = "";
-        document.getElementById("updOwnerUser").value = "";
-        document.getElementById("updAdminUser").value = "";
-        document.getElementById("updCashierUser").value = "";
-        document.getElementById("updWaiterUser").value = "";
+        renderOrderAnalytics();
+        const modeSel = document.getElementById("loginModeSettingSelect");
+        if (modeSel) modeSel.value = auth.LOGIN_MODE || "BOTH";
+        document.getElementById("updOwnerPin").value = auth.OWNER_PIN || "0000";
+        document.getElementById("updAdminPin").value = auth.ADMIN_PIN || "1111";
+        document.getElementById("updCashierPin").value = auth.CASHIER_PIN || "2222";
+        document.getElementById("updWaiterPin").value = auth.WAITER_PIN || "3333";
+        document.getElementById("updOwnerUser").value = auth.OWNER_USER || "owner";
+        document.getElementById("updAdminUser").value = auth.ADMIN_USER || "admin";
+        document.getElementById("updCashierUser").value = auth.CASHIER_USER || "cashier";
+        document.getElementById("updWaiterUser").value = auth.WAITER_USER || "waiter";
+        document.getElementById("updPin").value = auth.RECOVERY_PIN || "7860";
       }
     }
 
-    /* DAILY EXPENSES & PURCHASES MANAGEMENT (SEPARATE EXPENSE INVOICE # & PRINT) */
-    function onExpenseDateFilterChange() {
-      const dVal = document.getElementById("expDate").value || getTodayIso();
-      const profitPicker = document.getElementById("profitLookupDate");
-      if (profitPicker) profitPicker.value = dVal;
-      renderExpenses();
-    }
-
-    function clearExpenseDateFilter() {
-      const f = document.getElementById("expFilterDate");
-      if (f) f.value = "";
-      renderExpenses();
-    }
-
-    async function addExpenseItem() {
-      if (!canManageAdminOrOwner()) return;
-      const title = document.getElementById("expTitle").value.trim();
-      const category = document.getElementById("expCategory").value;
-      const amount = Number(document.getElementById("expAmount").value);
-      const date = document.getElementById("expDate").value || getTodayIso();
-      const note = document.getElementById("expNote").value.trim() || "-";
-
-      if (!title || isNaN(amount) || amount <= 0) {
-        alert("Enter valid expense item description and amount.");
-        return;
-      }
-
-      isCloudSyncLocked = true;
-      const expInvNo = buildExpenseInvoiceNumber(date, expenseCounter);
-      expenseCounter += 1;
-
-      expensesList.unshift({
-        id: "EXP-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-        expenseInvoiceNo: expInvNo,
-        title,
-        category,
-        amount,
-        date,
-        note,
-        recordedBy: loggedInUsername || role
-      });
-
-      document.getElementById("expTitle").value = "";
-      document.getElementById("expAmount").value = "";
-      document.getElementById("expNote").value = "";
-      const profitPicker = document.getElementById("profitLookupDate");
-      if (profitPicker) profitPicker.value = date;
-
-      renderExpenses();
-      await syncStore(false);
-    }
-
-    async function removeExpenseItem(id) {
-      if (!canManageAdminOrOwner()) return;
-      if (!confirm("Delete this expense record permanently?")) return;
-      isCloudSyncLocked = true;
-      const targetIdStr = String(id);
-      expensesList = expensesList.filter(e => String(e.id) !== targetIdStr);
-      renderExpenses();
-      await syncStore(false);
-    }
-
-    function printExpenseVoucher(id) {
-      const exp = expensesList.find(e => String(e.id) === String(id));
-      if (!exp) return;
-      const invCode = exp.expenseInvoiceNo || buildExpenseInvoiceNumber(exp.date, 0);
-      const html = `
-        <div class="center line-dash">
-          <div class="bold" style="font-size:14px;">${RESTAURANT_INFO.name}</div>
-          <div style="font-size:9.5px;">${RESTAURANT_INFO.addressLine1}<br/>${RESTAURANT_INFO.addressLine2}</div>
-          <div class="bold" style="margin-top:4px; border:1.5px solid #000; padding:3px;">EXPENSE VOUCHER</div>
-        </div>
-        <div class="line-dash" style="font-size:10.5px;">
-          <div><strong>Expense Inv #:</strong> ${invCode}</div>
-          <div><strong>Date:</strong> ${exp.date}</div>
-          <div><strong>Category:</strong> ${exp.category}</div>
-          <div><strong>Item:</strong> ${exp.title}</div>
-          <div><strong>Notes:</strong> ${exp.note || "-"}</div>
-          <div><strong>Entered By:</strong> ${exp.recordedBy || "Admin"}</div>
-        </div>
-        <div class="row-flex bold line-solid" style="font-size:13px;">
-          <span>AMOUNT PAID:</span>
-          <span>PKR ${Number(exp.amount).toFixed(2)}</span>
-        </div>
-        <div class="center" style="margin-top:8px; font-size:9.5px;">
-          Authorized Signature: ______________<br/><br/>
-          ${RESTAURANT_INFO.devCredit}
-        </div>
-      `;
-      printCustomThermalVoucher(html);
-    }
-
-    function renderExpenses() {
-      const tbody = document.getElementById("expenseRows");
-      if (!tbody) return;
-
-      const now = new Date();
-      const todayIso = getTodayIso();
-      const selectedProfitDate = document.getElementById("profitLookupDate")?.value || todayIso;
-      const nextExpBadge = document.getElementById("nextExpenseInvBadge");
-      if (nextExpBadge) {
-        nextExpBadge.textContent = buildExpenseInvoiceNumber(document.getElementById("expDate")?.value || todayIso, expenseCounter);
-      }
-
-      const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      const monthPrefix = selectedProfitDate.slice(0, 7);
-
-      const selectedDateExpenses = expensesList
-        .filter(e => e.date === selectedProfitDate)
-        .reduce((s, e) => s + Number(e.amount || 0), 0);
-
-      const weeklyTotal = expensesList
-        .filter(e => e.date >= sevenDaysAgo && e.date <= todayIso)
-        .reduce((s, e) => s + Number(e.amount || 0), 0);
-
-      const monthlyExpenses = expensesList
-        .filter(e => String(e.date || "").startsWith(monthPrefix))
-        .reduce((s, e) => s + Number(e.amount || 0), 0);
-
-      document.getElementById("expToday").textContent = "PKR " + selectedDateExpenses.toFixed(2);
-      document.getElementById("expWeekly").textContent = "PKR " + weeklyTotal.toFixed(2);
-      document.getElementById("expMonthly").textContent = "PKR " + monthlyExpenses.toFixed(2);
-      document.getElementById("expCount").textContent = String(expensesList.length);
-
-      // Daily Sales vs Daily Expenses for selected date (excluding cancelled orders)
-      const dailySales = orders
-        .filter(o => !o.cancelled && o.date === selectedProfitDate)
-        .reduce((s, o) => s + Number(o.total || 0), 0);
-      const dailyRemaining = dailySales - selectedDateExpenses;
-
-      document.getElementById("profitDateLabel").textContent = selectedProfitDate;
-      document.getElementById("pDateText").textContent = selectedProfitDate;
-      document.getElementById("pExpDateText").textContent = selectedProfitDate;
-      document.getElementById("pDailySales").textContent = "PKR " + dailySales.toFixed(2);
-      document.getElementById("pDailyExpenses").textContent = "- PKR " + selectedDateExpenses.toFixed(2);
-      document.getElementById("pDailyRemaining").textContent = "PKR " + dailyRemaining.toFixed(2);
-
-      // Monthly summary with monthly salaries
-      const monthlySales = orders
-        .filter(o => !o.cancelled && String(o.date || "").startsWith(monthPrefix))
-        .reduce((s, o) => s + Number(o.total || 0), 0);
-
-      const paidSalariesTotal = staffList
-        .filter(s => s.paid)
-        .reduce((s, st) => s + Number(st.salary || 0), 0);
-
-      const monthlyRemaining = monthlySales - paidSalariesTotal - monthlyExpenses;
-
-      document.getElementById("pMonthlySales").textContent = "PKR " + monthlySales.toFixed(2);
-      document.getElementById("pSalaries").textContent = "- PKR " + paidSalariesTotal.toFixed(2);
-      document.getElementById("pMonthlyExpenses").textContent = "- PKR " + monthlyExpenses.toFixed(2);
-      document.getElementById("pMonthlyRemaining").textContent = "PKR " + monthlyRemaining.toFixed(2);
-
-      const filterDate = document.getElementById("expFilterDate")?.value || "";
-      const visibleExpenses = filterDate
-        ? expensesList.filter(e => e.date === filterDate)
-        : expensesList;
-
-      tbody.innerHTML = "";
-      if (visibleExpenses.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No expenses recorded for this selection.</td></tr>`;
-        return;
-      }
-
-      visibleExpenses.forEach((exp, idx) => {
-        const safeId = String(exp.id).replace(/'/g, "\\'");
-        const invLabel = exp.expenseInvoiceNo || buildExpenseInvoiceNumber(exp.date, idx);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><span class="order-tag">${invLabel}</span></td>
-          <td>${exp.date}</td>
-          <td><b>${exp.title}</b></td>
-          <td>${exp.category}</td>
-          <td>${exp.note}</td>
-          <td style="color:var(--danger); font-weight:700;">PKR ${Number(exp.amount).toFixed(2)}</td>
-          <td>
-            <div class="btn-group">
-              <button class="btn-sky btn-sm" onclick="printExpenseVoucher('${safeId}')">Print</button>
-              <button class="btn-red btn-sm" onclick="removeExpenseItem('${safeId}')">Delete</button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    /* SETTINGS: LOGIN MODE, 4-DIGIT PIN, USERNAMES & PASSWORDS */
-    async function saveLoginSecurityMode() {
-      if (!canManageAdminOrOwner()) return;
-      const sel = document.getElementById("loginModeSettingSelect");
-      if (!sel) return;
-      auth.LOGIN_MODE = sel.value || "BOTH";
-      applyLoginScreenModeUI();
-      await syncStore(false);
-      const msg = document.getElementById("passMsg");
-      if (msg) {
-        msg.style.color = "var(--brand)";
-        msg.textContent = "Login Mode updated (" + sel.options[sel.selectedIndex].text + ")!";
-      }
-    }
-
-    async function savePasswords() {
-      if (!canManageAdminOrOwner()) return;
-      const oPin = document.getElementById("updOwnerPin").value.trim();
-      const aPin = document.getElementById("updAdminPin").value.trim();
-      const cPin = document.getElementById("updCashierPin").value.trim();
-      const wPin = document.getElementById("updWaiterPin").value.trim();
-
-      const ou = document.getElementById("updOwnerUser").value.trim();
-      const au = document.getElementById("updAdminUser").value.trim();
-      const cu = document.getElementById("updCashierUser").value.trim();
-      const wu = document.getElementById("updWaiterUser").value.trim();
-
-      const o = document.getElementById("updOwner").value.trim();
-      const a = document.getElementById("updAdmin").value.trim();
-      const c = document.getElementById("updCashier").value.trim();
-      const w = document.getElementById("updWaiter").value.trim();
-      const pin = document.getElementById("updPin").value.trim();
-      const msg = document.getElementById("passMsg");
-
-      const nextPins = {
-        OWNER: oPin || String(auth.OWNER_PIN),
-        ADMIN: aPin || String(auth.ADMIN_PIN),
-        CASHIER: cPin || String(auth.CASHIER_PIN),
-        WAITER: wPin || String(auth.WAITER_PIN)
-      };
-
-      if (!/^\d{4}$/.test(nextPins.OWNER) || !/^\d{4}$/.test(nextPins.ADMIN) || !/^\d{4}$/.test(nextPins.CASHIER) || !/^\d{4}$/.test(nextPins.WAITER)) {
-        msg.style.color = "var(--danger)";
-        msg.textContent = "All 4-Digit Login PINs must be exactly 4 numbers (e.g. 0000, 1111, 2222, 3333).";
-        return;
-      }
-
-      if (new Set([nextPins.OWNER, nextPins.ADMIN, nextPins.CASHIER, nextPins.WAITER]).size !== 4) {
-        msg.style.color = "var(--danger)";
-        msg.textContent = "Owner, Admin, Cashier, and Waiter 4-Digit PINs must all be different.";
-        return;
-      }
-
-      const nextOwnerUser = ou || auth.OWNER_USER;
-      const nextAdminUser = au || auth.ADMIN_USER;
-      const nextCashierUser = cu || auth.CASHIER_USER;
-      const nextWaiterUser = wu || auth.WAITER_USER;
-
-      const userSet = new Set([
-        nextOwnerUser.toLowerCase(),
-        nextAdminUser.toLowerCase(),
-        nextCashierUser.toLowerCase(),
-        nextWaiterUser.toLowerCase()
-      ]);
-      if (userSet.size !== 4) {
-        msg.style.color = "var(--danger)";
-        msg.textContent = "Owner, Admin, Cashier, and Waiter usernames must all be different.";
-        return;
-      }
-
-      if ((o && o.length < 4) || (a && a.length < 4) || (c && c.length < 4) || (w && w.length < 4)) {
-        msg.style.color = "var(--danger)";
-        msg.textContent = "Passwords must be at least 4 characters.";
-        return;
-      }
-
-      auth.OWNER_PIN = nextPins.OWNER;
-      auth.ADMIN_PIN = nextPins.ADMIN;
-      auth.CASHIER_PIN = nextPins.CASHIER;
-      auth.WAITER_PIN = nextPins.WAITER;
-
-      auth.OWNER_USER = nextOwnerUser;
-      auth.ADMIN_USER = nextAdminUser;
-      auth.CASHIER_USER = nextCashierUser;
-      auth.WAITER_USER = nextWaiterUser;
-
-      if (o) auth.OWNER = o;
-      if (a) auth.ADMIN = a;
-      if (c) auth.CASHIER = c;
-      if (w) auth.WAITER = w;
-      if (pin) auth.RECOVERY_PIN = pin;
-
-      await syncStore(false);
-      document.getElementById("updOwnerPin").value = "";
-      document.getElementById("updAdminPin").value = "";
-      document.getElementById("updCashierPin").value = "";
-      document.getElementById("updWaiterPin").value = "";
-      document.getElementById("updOwnerUser").value = "";
-      document.getElementById("updAdminUser").value = "";
-      document.getElementById("updCashierUser").value = "";
-      document.getElementById("updWaiterUser").value = "";
-      document.getElementById("updOwner").value = "";
-      document.getElementById("updAdmin").value = "";
-      document.getElementById("updCashier").value = "";
-      document.getElementById("updWaiter").value = "";
-      document.getElementById("updPin").value = "";
-      msg.style.color = "var(--brand)";
-      msg.textContent = "4-Digit PINs, Usernames & Passwords saved successfully!";
-    }
-
-    /* ORDER TYPE & DELIVERY ANALYTICS */
-    function renderOrderAnalytics() {
-      let cDine = 0, rDine = 0;
-      let cTake = 0, rTake = 0;
-      let cDel = 0, rDel = 0;
-      let cCash = 0, rCash = 0;
-      let cCard = 0, rCard = 0;
-      let cOnline = 0, rOnline = 0;
-
-      orders.filter(o => !o.cancelled).forEach(o => {
-        const amt = Number(o.total || 0);
-        const typeStr = String(o.orderType || "Dine-In");
-        const payStr = String(o.paymentMethod || "Cash");
-
-        if (typeStr.startsWith("Delivery")) {
-          cDel++; rDel += amt;
-        } else if (typeStr === "Takeaway") {
-          cTake++; rTake += amt;
-        } else {
-          cDine++; rDine += amt;
-        }
-
-        if (payStr === "Card") {
-          cCard++; rCard += amt;
-        } else if (payStr === "Online") {
-          cOnline++; rOnline += amt;
-        } else {
-          cCash++; rCash += amt;
-        }
-      });
-
-      const elDineC = document.getElementById("countDineIn");
-      if (!elDineC) return;
-      elDineC.textContent = cDine;
-      document.getElementById("revDineIn").textContent = "PKR " + rDine.toFixed(2);
-      document.getElementById("countTakeaway").textContent = cTake;
-      document.getElementById("revTakeaway").textContent = "PKR " + rTake.toFixed(2);
-      document.getElementById("countDelivery").textContent = cDel;
-      document.getElementById("revDelivery").textContent = "PKR " + rDel.toFixed(2);
-      document.getElementById("countCash").textContent = cCash;
-      document.getElementById("revCash").textContent = "PKR " + rCash.toFixed(2);
-      document.getElementById("countCard").textContent = cCard;
-      document.getElementById("revCard").textContent = "PKR " + rCard.toFixed(2);
-      document.getElementById("countOnline").textContent = cOnline;
-      document.getElementById("revOnline").textContent = "PKR " + rOnline.toFixed(2);
-    }
-
-    /* STAFF MANAGEMENT & INDIVIDUAL PAYROLL SLIP PRINT */
-    async function addStaffMember() {
-      if (!canManageAdminOrOwner()) return;
-      const name = document.getElementById("stName").value.trim();
-      const staffRole = document.getElementById("stRole").value;
-      const phone = document.getElementById("stPhone").value.trim() || "N/A";
-      const salary = Number(document.getElementById("stSalary").value);
-
-      if (!name || isNaN(salary) || salary < 0) {
-        alert("Enter valid staff name and monthly salary.");
-        return;
-      }
-
-      isCloudSyncLocked = true;
-      const nextId = staffList.length ? Math.max(...staffList.map(s => s.id)) + 1 : 1;
-      staffList.push({
-        id: nextId,
-        name,
-        role: staffRole,
-        phone,
-        salary,
-        paid: false,
-        suspended: false
-      });
-
-      document.getElementById("stName").value = "";
-      document.getElementById("stPhone").value = "";
-      document.getElementById("stSalary").value = "";
-
-      renderStaff();
-      renderExpenses();
-      await syncStore(false);
-    }
-
-    async function toggleSalaryPaid(id) {
-      if (!canManageAdminOrOwner()) return;
-      isCloudSyncLocked = true;
-      const st = staffList.find(s => s.id === id);
-      if (!st) return;
-      st.paid = !st.paid;
-      renderStaff();
-      renderExpenses();
-      await syncStore(false);
-    }
-
-    async function toggleStaffSuspended(id) {
-      if (!canManageAdminOrOwner()) return;
-      isCloudSyncLocked = true;
-      const st = staffList.find(s => s.id === id);
-      if (!st) return;
-      st.suspended = !st.suspended;
-      renderStaff();
-      await syncStore(false);
-    }
-
-    function printStaffPayrollSlip(id) {
-      const st = staffList.find(s => s.id === id);
-      if (!st) return;
-      const nowObj = new Date();
-      const monthLabel = nowObj.toLocaleString("default", { month: "long", year: "numeric" });
-      const dateStr = nowObj.toLocaleDateString();
-      const slipNo = `PAY-${nowObj.getFullYear()}${String(nowObj.getMonth() + 1).padStart(2, "0")}-${formatCode(st.id)}`;
-
-      // Calculate monthly attendance stats for this staff member
-      const monthPrefix = getTodayIso().slice(0, 7);
-      let presentDays = 0;
-      let absentDays = 0;
-      Object.keys(attendanceRecords || {}).forEach(dKey => {
-        if (dKey.startsWith(monthPrefix) && attendanceRecords[dKey] && attendanceRecords[dKey].records) {
-          const val = attendanceRecords[dKey].records[st.id];
-          if (val === "PRESENT") presentDays++;
-          else if (val === "ABSENT") absentDays++;
-        }
-      });
-
-      const html = `
-        <div class="center line-dash">
-          <div class="bold" style="font-size:14px;">${RESTAURANT_INFO.name}</div>
-          <div style="font-size:9.5px;">${RESTAURANT_INFO.addressLine1}<br/>${RESTAURANT_INFO.addressLine2}</div>
-          <div class="bold" style="margin-top:4px; border:1.5px solid #000; padding:3px;">STAFF SALARY PAYROLL SLIP</div>
-        </div>
-        <div class="line-dash" style="font-size:10.5px;">
-          <div><strong>Payroll Slip #:</strong> ${slipNo}</div>
-          <div><strong>Print Date:</strong> ${dateStr}</div>
-          <div><strong>Salary Month:</strong> ${monthLabel}</div>
-          <div><strong>Staff ID:</strong> #${formatCode(st.id)}</div>
-          <div><strong>Employee Name:</strong> ${st.name}</div>
-          <div><strong>Designation:</strong> ${st.role}</div>
-          <div><strong>Mobile:</strong> ${st.phone || "N/A"}</div>
-          <div><strong>Duty Status:</strong> ${st.suspended ? "SUSPENDED" : "ACTIVE"}</div>
-          <div><strong>Month Attendance:</strong> ${presentDays} Present / ${absentDays} Absent</div>
-        </div>
-        <div class="row-flex bold line-solid" style="font-size:12.5px;">
-          <span>MONTHLY SALARY:</span>
-          <span>PKR ${Number(st.salary).toFixed(2)}</span>
-        </div>
-        <div class="row-flex bold" style="font-size:11.5px;">
-          <span>PAYMENT STATUS:</span>
-          <span>${st.paid ? "PAID" : "UNPAID / PENDING"}</span>
-        </div>
-        <div class="center" style="margin-top:12px; font-size:9.5px;">
-          Staff Signature: ___________________<br/><br/>
-          Owner / Admin Sign: ________________<br/><br/>
-          ${RESTAURANT_INFO.devCredit}
-        </div>
-      `;
-      printCustomThermalVoucher(html);
-    }
-
-    async function resetMonthlySalaries() {
-      if (!canManageAdminOrOwner()) return;
-      if (!confirm("Reset all staff salary statuses to UNPAID for the new month?")) return;
-      isCloudSyncLocked = true;
-      staffList.forEach(s => { s.paid = false; });
-      renderStaff();
-      renderExpenses();
-      await syncStore(false);
-    }
-
-    async function removeStaffMember(id) {
-      if (!canManageAdminOrOwner()) return;
-      if (!confirm("Remove this staff member permanently?")) return;
-      isCloudSyncLocked = true;
-      const numId = Number(id);
-      staffList = staffList.filter(s => Number(s.id) !== numId);
-      renderStaff();
-      renderExpenses();
-      await syncStore(false);
-    }
-
-    function renderStaff() {
-      const tbody = document.getElementById("staffRows");
-      if (!tbody) return;
-
-      const total = staffList.length;
-      const suspendedCount = staffList.filter(s => s.suspended).length;
-      const activeCount = total - suspendedCount;
-      const paidCount = staffList.filter(s => s.paid).length;
-      const unpaidCount = total - paidCount;
-
-      document.getElementById("sTotal").textContent = String(total);
-      document.getElementById("sActive").textContent = String(activeCount);
-      document.getElementById("sSuspended").textContent = String(suspendedCount);
-      document.getElementById("sPayrollSummary").textContent = `${paidCount} Paid / ${unpaidCount} Unpaid`;
-
-      tbody.innerHTML = "";
-      if (staffList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">No staff members added yet.</td></tr>`;
-        return;
-      }
-
-      staffList.forEach(st => {
-        const paidBadge = st.paid
-          ? `<span class="status-pill pill-paid">PAID</span>`
-          : `<span class="status-pill pill-unpaid">UNPAID</span>`;
-
-        const dutyBadge = st.suspended
-          ? `<span class="status-pill pill-suspended">SUSPENDED</span>`
-          : `<span class="status-pill pill-active">ACTIVE</span>`;
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>#${formatCode(st.id)}</td>
-          <td><b>${st.name}</b></td>
-          <td>${st.role}</td>
-          <td>${st.phone}</td>
-          <td>PKR ${Number(st.salary).toFixed(2)}</td>
-          <td>${paidBadge}</td>
-          <td>${dutyBadge}</td>
-          <td>
-            <div class="btn-group">
-              <button class="${st.paid ? "btn-amber" : "btn-brand"} btn-sm" onclick="toggleSalaryPaid(${st.id})">
-                ${st.paid ? "Mark Unpaid" : "Mark Paid"}
-              </button>
-              <button class="${st.suspended ? "btn-sky" : "btn-outline"} btn-sm" onclick="toggleStaffSuspended(${st.id})">
-                ${st.suspended ? "Activate" : "Suspend"}
-              </button>
-              <button class="btn-purple btn-sm" onclick="printStaffPayrollSlip(${st.id})">Payroll</button>
-              <button class="btn-red btn-sm" onclick="removeStaffMember(${st.id})">Delete</button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    /* STAFF ATTENDANCE (PRESENT / ABSENT • LOCKED PERMANENTLY ON SUBMIT • OWNER SYNCED) */
-    function renderOwnerAttendanceSummary() {
-      const strip = document.getElementById("ownerTodayAttendanceStrip");
-      if (!strip) return;
-      const todayIso = getTodayIso();
-      const entry = attendanceRecords[todayIso];
-      if (!entry || !entry.locked) {
-        strip.innerHTML = `<span style="color:var(--accent); font-weight:700;">Today (${todayIso}): Attendance not submitted yet.</span>`;
-        return;
-      }
-      const vals = Object.values(entry.records || {});
-      const pCount = vals.filter(v => v === "PRESENT").length;
-      const aCount = vals.filter(v => v === "ABSENT").length;
-      strip.innerHTML = `
-        <span class="status-pill pill-paid">SUBMITTED &amp; LOCKED (${todayIso})</span>
-        &nbsp; <strong>Present:</strong> <span style="color:var(--brand); font-weight:800;">${pCount}</span>
-        &nbsp;|&nbsp; <strong>Absent:</strong> <span style="color:var(--danger); font-weight:800;">${aCount}</span>
-        &nbsp;|&nbsp; <small style="color:var(--muted);">Submitted by ${entry.submittedBy || "Admin"} at ${entry.submittedAt || ""}</small>
-      `;
-    }
-
-    function setDraftAttendance(staffId, statusVal) {
-      const dateKey = document.getElementById("attendanceDatePicker").value || getTodayIso();
-      if (attendanceRecords[dateKey] && attendanceRecords[dateKey].locked) return;
-      if (!draftAttendanceMap[dateKey]) draftAttendanceMap[dateKey] = {};
-      draftAttendanceMap[dateKey][staffId] = statusVal;
-      renderAttendanceSheet();
-    }
-
-    function renderAttendanceSheet() {
-      const tbody = document.getElementById("attendanceRows");
-      if (!tbody) return;
-
-      const datePicker = document.getElementById("attendanceDatePicker");
-      const dateKey = (datePicker && datePicker.value) ? datePicker.value : getTodayIso();
-      if (datePicker && !datePicker.value) datePicker.value = dateKey;
-
-      const savedDay = attendanceRecords[dateKey];
-      const isLocked = Boolean(savedDay && savedDay.locked);
-
-      document.getElementById("attSelectedDateCard").textContent = dateKey;
-      document.getElementById("attLockStatusCard").textContent = isLocked ? "PERMANENTLY LOCKED" : "Open (Not Submitted)";
-
-      const lockBanner = document.getElementById("attendanceLockBanner");
-      const lockBannerText = document.getElementById("attendanceLockBannerText");
-      const submitBtn = document.getElementById("submitAttendanceBtn");
-
-      if (isLocked) {
-        lockBanner.style.display = "flex";
-        lockBannerText.textContent = `LOCKED RECORD (${dateKey}): Submitted by ${savedDay.submittedBy || "Admin"} at ${savedDay.submittedAt || ""}. Attendance cannot be re-edited by Admin or Owner.`;
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Attendance Locked Permanently";
-      } else {
-        lockBanner.style.display = "none";
-        submitBtn.disabled = staffList.length === 0;
-        submitBtn.textContent = "Submit & Lock Attendance Permanently";
-      }
-
-      if (!draftAttendanceMap[dateKey]) draftAttendanceMap[dateKey] = {};
-      const currentMap = isLocked ? (savedDay.records || {}) : draftAttendanceMap[dateKey];
-
-      let presentTotal = 0;
-      let absentTotal = 0;
-
-      tbody.innerHTML = "";
-      if (staffList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No staff members added yet. Add staff in the Staff tab first.</td></tr>`;
-        document.getElementById("attPresentCount").textContent = "0";
-        document.getElementById("attAbsentCount").textContent = "0";
-        return;
-      }
-
-      staffList.forEach(st => {
-        if (!isLocked && !currentMap[st.id]) {
-          currentMap[st.id] = st.suspended ? "ABSENT" : "PRESENT";
-        }
-        const stAtt = currentMap[st.id] || "PRESENT";
-        if (stAtt === "PRESENT") presentTotal++;
-        else if (stAtt === "ABSENT") absentTotal++;
-
-        const dutyBadge = st.suspended
-          ? `<span class="status-pill pill-suspended">SUSPENDED</span>`
-          : `<span class="status-pill pill-active">ACTIVE</span>`;
-
-        const controlHtml = isLocked
-          ? (stAtt === "PRESENT"
-              ? `<span class="status-pill pill-paid">PRESENT (LOCKED)</span>`
-              : `<span class="status-pill pill-suspended">ABSENT (LOCKED)</span>`)
-          : `
-            <div class="att-radio-group">
-              <button type="button" class="att-btn present ${stAtt === "PRESENT" ? "active" : ""}" onclick="setDraftAttendance(${st.id}, 'PRESENT')">Present</button>
-              <button type="button" class="att-btn absent ${stAtt === "ABSENT" ? "active" : ""}" onclick="setDraftAttendance(${st.id}, 'ABSENT')">Absent</button>
-            </div>
-          `;
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>#${formatCode(st.id)}</td>
-          <td><b>${st.name}</b></td>
-          <td>${st.role}</td>
-          <td>${dutyBadge}</td>
-          <td>${controlHtml}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById("attPresentCount").textContent = String(presentTotal);
-      document.getElementById("attAbsentCount").textContent = String(absentTotal);
-    }
-
-    async function submitDailyAttendance() {
-      if (!canManageAdminOrOwner()) return;
-      const dateKey = document.getElementById("attendanceDatePicker").value || getTodayIso();
-
-      if (attendanceRecords[dateKey] && attendanceRecords[dateKey].locked) {
-        alert("Attendance for this date is already locked permanently and cannot be edited.");
-        return;
-      }
-      if (staffList.length === 0) {
-        alert("No staff members found.");
-        return;
-      }
-      if (!confirm(`Submit & PERMANENTLY LOCK attendance for ${dateKey}? Once submitted, neither Admin nor Owner can modify it.`)) {
-        return;
-      }
-
-      isCloudSyncLocked = true;
-      const finalDayMap = {};
-      staffList.forEach(st => {
-        const chosen = (draftAttendanceMap[dateKey] && draftAttendanceMap[dateKey][st.id]) || (st.suspended ? "ABSENT" : "PRESENT");
-        finalDayMap[st.id] = chosen;
-      });
-
-      attendanceRecords[dateKey] = {
-        date: dateKey,
-        locked: true,
-        submittedBy: loggedInUsername || role,
-        submittedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        records: finalDayMap
-      };
-
-      renderAttendanceSheet();
-      renderOwnerAttendanceSummary();
-      await syncStore(false);
-
-      const msg = document.getElementById("attendanceStatusMsg");
-      if (msg) {
-        msg.style.color = "var(--brand)";
-        msg.textContent = `Attendance for ${dateKey} is now SUBMITTED, SYNCED TO OWNER & PERMANENTLY LOCKED!`;
-      }
-    }
-
-    /* MENU & BILLING */
     function renderCategories() {
       const cats = ["All", ...new Set(items.map(i => i.category))];
       const bar = document.getElementById("categoryBar");
@@ -5901,7 +5423,7 @@
     }
 
     function renderMenu() {
-      const q = document.getElementById("searchItem").value.toLowerCase().trim();
+      const q = (document.getElementById("searchItem").value || "").toLowerCase().trim();
       const grid = document.getElementById("menuCards");
       grid.innerHTML = "";
 
@@ -5918,7 +5440,6 @@
         const priceLabel = hasVariants
           ? `From PKR ${Number(it.variants[0].price).toFixed(0)}`
           : `PKR ${Number(it.price).toFixed(0)}`;
-
         const actionBtn = hasVariants
           ? `<button class="btn-amber" onclick="openVariantPicker(${it.id})">Size</button>`
           : `<button class="btn-brand" onclick="addBillItem(${it.id})">+ Add</button>`;
@@ -5932,7 +5453,7 @@
           <div>
             <div class="amt">${priceLabel}</div>
           </div>
-          ${actionBtn}
+          <div class="btn-group">${actionBtn}</div>
         `;
         grid.appendChild(card);
       });
@@ -5941,222 +5462,187 @@
     function openVariantPicker(itemId) {
       const item = items.find(i => i.id === itemId);
       if (!item || !item.variants) return;
-
-      document.getElementById("variantPickerTitle").textContent = `[${item.code || formatCode(item.id)}] ${item.name} — Choose Size`;
+      document.getElementById("variantPickerTitle").textContent = `[${item.code || formatCode(item.id)}] ${item.name} — Select Size`;
       const grid = document.getElementById("variantOptionsGrid");
       grid.innerHTML = "";
-
       item.variants.forEach(v => {
         const btn = document.createElement("button");
         btn.className = "btn-amber";
-        btn.innerHTML = `${v.label}<br><small>PKR ${v.price}</small>`;
+        btn.innerHTML = `${v.label}<br><small>PKR ${Number(v.price).toFixed(0)}</small>`;
         btn.onclick = () => addVariantToBill(item.id, v);
         grid.appendChild(btn);
       });
-
       document.getElementById("variantSelectorBox").style.display = "block";
     }
 
     function closeVariantPicker() {
-      const box = document.getElementById("variantSelectorBox");
-      if (box) box.style.display = "none";
+      document.getElementById("variantSelectorBox").style.display = "none";
     }
 
-    function addVariantToBill(itemId, variant) {
-      const parent = items.find(i => i.id === itemId);
+    function addVariantToBill(parentId, variant) {
+      const parent = items.find(i => i.id === parentId);
       if (!parent) return;
-      const lineKey = `${itemId}_${variant.label}`;
+      const lineKey = `${parentId}_${variant.label}`;
       const existing = bill.find(b => b.lineKey === lineKey);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        bill.push({
-          lineKey,
-          parentId: itemId,
-          code: parent.code || formatCode(parent.id),
-          category: parent.category,
-          name: `${parent.name} (${variant.label})`,
-          price: variant.price,
-          qty: 1
-        });
-      }
-      if (activeLoyaltyMemberCode) {
-        const m = loyaltyList.find(x => x.code === activeLoyaltyMemberCode);
-        if (m) updateLoyaltyBillBanner(m);
-      }
+      if (existing) existing.qty += 1;
+      else bill.push({
+        lineKey,
+        parentId,
+        code: parent.code || formatCode(parent.id),
+        category: parent.category,
+        name: `${parent.name} (${variant.label})`,
+        price: variant.price,
+        qty: 1
+      });
       renderBill();
     }
 
     function addBillItem(id) {
-      const it = items.find(i => i.id === id);
-      if (!it) return;
+      const item = items.find(i => i.id === id);
+      if (!item) return;
       const lineKey = `item_${id}`;
       const existing = bill.find(b => b.lineKey === lineKey);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        bill.push({
-          lineKey,
-          parentId: it.id,
-          code: it.code || formatCode(it.id),
-          category: it.category,
-          name: it.name,
-          price: it.price,
-          qty: 1
-        });
-      }
-      if (activeLoyaltyMemberCode) {
-        const m = loyaltyList.find(x => x.code === activeLoyaltyMemberCode);
-        if (m) updateLoyaltyBillBanner(m);
-      }
+      if (existing) existing.qty += 1;
+      else bill.push({
+        lineKey,
+        parentId: id,
+        code: item.code || formatCode(item.id),
+        category: item.category,
+        name: item.name,
+        price: item.price,
+        qty: 1
+      });
       renderBill();
     }
 
-    function changeQty(lineKey, delta) {
-      const target = bill.find(b => b.lineKey === lineKey);
-      if (!target) return;
-      target.qty += delta;
-      if (target.qty <= 0) {
-        bill = bill.filter(b => b.lineKey !== lineKey);
-      }
-      if (activeLoyaltyMemberCode) {
-        const m = loyaltyList.find(x => x.code === activeLoyaltyMemberCode);
-        if (m) updateLoyaltyBillBanner(m);
-      }
+    function setQty(lineKey, delta) {
+      const line = bill.find(b => b.lineKey === lineKey);
+      if (!line) return;
+      line.qty += delta;
+      if (line.qty <= 0) bill = bill.filter(b => b.lineKey !== lineKey);
       renderBill();
     }
 
     function dropLine(lineKey) {
       bill = bill.filter(b => b.lineKey !== lineKey);
-      if (activeLoyaltyMemberCode) {
-        const m = loyaltyList.find(x => x.code === activeLoyaltyMemberCode);
-        if (m) updateLoyaltyBillBanner(m);
-      }
       renderBill();
     }
 
-    function emptyBill() {
-      bill = [];
-      editingInvoiceUid = null;
-      activeLoyaltyMemberCode = null;
-      document.getElementById("dPct").value = "0";
-      document.getElementById("extraCharges").value = "0";
-      document.getElementById("manualDeliveryTime").value = "";
-      document.getElementById("editingInvoiceBanner").style.display = "none";
-      document.getElementById("generateBillBtn").textContent = "Generate Bill";
-      updateLoyaltyBillBanner(null);
-      updateOrderBadge();
-      renderBill();
-    }
-
-    function computeTotals() {
+    function calculateBillTotals() {
       const sub = bill.reduce((s, b) => s + b.price * b.qty, 0);
+      const pizzaSub = bill.filter(b => isPizzaMenuItem(b)).reduce((s, b) => s + b.price * b.qty, 0);
       const dPct = Math.min(100, Math.max(0, Number(document.getElementById("dPct").value) || 0));
       const tPct = Math.min(50, Math.max(0, Number(document.getElementById("tPct").value) || 0));
       const extra = Math.max(0, Number(document.getElementById("extraCharges").value) || 0);
 
-      let disc = 0;
-      let loyaltyPizzaOnly = false;
-      let pizzaSub = 0;
+      // Loyalty card discount applies ONLY to Pizza items; manual discount without loyalty applies to subtotal
+      const discountBase = activeLoyaltyMemberCode ? pizzaSub : sub;
+      const disc = discountBase * (dPct / 100);
+      const tax = Math.max(0, sub - disc) * (tPct / 100);
+      const grand = Math.max(0, sub - disc) + tax + extra;
 
-      if (activeLoyaltyMemberCode) {
-        loyaltyPizzaOnly = true;
-        pizzaSub = bill.filter(b => isPizzaMenuItem(b)).reduce((s, b) => s + b.price * b.qty, 0);
-        disc = pizzaSub * (dPct / 100);
-      } else {
-        disc = sub * (dPct / 100);
-      }
-
-      const taxable = Math.max(0, sub - disc);
-      const tax = taxable * (tPct / 100);
-      const grand = taxable + tax + extra;
-      return { sub, disc, tax, extra, grand, loyaltyPizzaOnly, pizzaSub };
+      return { sub, pizzaSub, dPct, tPct, extra, disc, tax, grand };
     }
 
     function renderBill() {
       const tbody = document.getElementById("billRows");
       tbody.innerHTML = "";
       bill.forEach(b => {
-        const tr = document.createElement("tr");
-        const pizzaBadge = (activeLoyaltyMemberCode && isPizzaMenuItem(b))
-          ? `<span class="status-pill pill-paid" style="font-size:9px; padding:1px 5px; margin-left:4px;">PIZZA DISC</span>`
+        const isPizza = isPizzaMenuItem(b);
+        const pizzaBadge = (activeLoyaltyMemberCode && isPizza)
+          ? ` <span style="font-size:10px; color:var(--brand); font-weight:800;">[Pizza Disc]</span>`
           : "";
+        const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><b>[${b.code || ""}]</b> ${b.name}${pizzaBadge}</td>
+          <td><b>[${b.code}]</b> ${b.name}${pizzaBadge}</td>
           <td style="text-align:center; white-space:nowrap; font-weight:normal;">
-            <button class="btn-outline" style="padding:2px 6px;" onclick="changeQty('${b.lineKey}', -1)">-</button>
-            <span style="padding:0 5px; font-weight:normal;">${b.qty}</span>
-            <button class="btn-outline" style="padding:2px 6px;" onclick="changeQty('${b.lineKey}', 1)">+</button>
+            <button class="btn-outline" style="padding:2px 7px;" onclick="setQty('${b.lineKey}', -1)">-</button>
+            <span style="display:inline-block; min-width:18px; text-align:center; font-weight:normal;">${b.qty}</span>
+            <button class="btn-outline" style="padding:2px 7px;" onclick="setQty('${b.lineKey}', 1)">+</button>
           </td>
           <td>PKR ${(b.price * b.qty).toFixed(2)}</td>
-          <td><button class="btn-red" style="padding:3px 7px;" onclick="dropLine('${b.lineKey}')">X</button></td>
+          <td><button class="btn-red" style="padding:2px 7px;" onclick="dropLine('${b.lineKey}')">X</button></td>
         `;
         tbody.appendChild(tr);
       });
 
-      const { sub, disc, tax, extra, grand, loyaltyPizzaOnly } = computeTotals();
+      if (activeLoyaltyMemberCode) {
+        const m = loyaltyList.find(x => x.code === activeLoyaltyMemberCode);
+        updateLoyaltyBillBanner(m || null);
+      }
+
+      const { sub, disc, tax, extra, grand } = calculateBillTotals();
+
+      const discLabelEl = document.getElementById("bDiscLabel");
+      if (discLabelEl) {
+        discLabelEl.textContent = activeLoyaltyMemberCode ? "Pizza Loyalty Discount" : "Discount";
+      }
+
       document.getElementById("bSub").textContent = "PKR " + sub.toFixed(2);
-      document.getElementById("bDiscLabel").textContent = loyaltyPizzaOnly ? "Pizza Loyalty Discount" : "Discount";
       document.getElementById("bDisc").textContent = "PKR " + disc.toFixed(2);
       document.getElementById("bTax").textContent = "PKR " + tax.toFixed(2);
       document.getElementById("bExtra").textContent = "PKR " + extra.toFixed(2);
       document.getElementById("bGrand").textContent = "PKR " + grand.toFixed(2);
     }
 
-    async function upsertMenuItem() {
-      if (role !== "ADMIN") return;
-      const name = document.getElementById("mName").value.trim();
-      const category = document.getElementById("mCat").value.trim() || "General";
-      const price = Number(document.getElementById("mPrice").value);
-      if (!name || isNaN(price) || price <= 0) {
-        alert("Enter valid item name and price.");
+    function emptyBill() {
+      if (editingInvoiceUid) {
+        cancelEditInvoice();
         return;
       }
-
-      isCloudSyncLocked = true;
-      const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase());
-      if (existing) {
-        existing.price = price;
-        existing.category = category;
-      } else {
-        const nextId = items.length ? Math.max(...items.map(i => i.id)) + 1 : 1;
-        items.push({ id: nextId, code: formatCode(nextId), name, category, price });
-      }
-
-      document.getElementById("mName").value = "";
-      document.getElementById("mCat").value = "";
-      document.getElementById("mPrice").value = "";
-
-      await syncStore(false);
-      renderCategories();
-      renderMenu();
+      bill = [];
+      activeLoyaltyMemberCode = null;
+      document.getElementById("cName").value = "";
+      document.getElementById("cMobile").value = "";
+      document.getElementById("dPct").value = "0";
+      document.getElementById("extraCharges").value = "0";
+      document.getElementById("manualDeliveryTime").value = "";
+      updateLoyaltyBillBanner(null);
+      renderBill();
     }
 
-    /* GENERATE BILL (GENERATES BILL ON SCREEN FIRST — NO AUTO PRINTER POPUP) */
-    async function generateBill(skipAutoPrint = false) {
+    /* GENERATE BILL (SAVES BILL + SHOWS PREVIEW ONLY; USER CLICKS PRINT OR WHATSAPP BUTTONS MANUALLY) */
+    async function generateBill(skipPopupAlert = false) {
       if (role === "OWNER") return;
       if (bill.length === 0) {
-        alert("Add at least one item to the bill.");
+        if (!skipPopupAlert) alert("Add at least one item to generate a bill.");
         return;
       }
 
       isCloudSyncLocked = true;
-      const cust = document.getElementById("cName").value.trim() || "Walk-in Customer";
-      const mobile = document.getElementById("cMobile").value.trim() || "N/A";
+
+      let orderNo = formatCode(orderCounter);
+      let invoiceNumber = "";
+      let existingOrderObj = null;
+
+      if (editingInvoiceUid) {
+        existingOrderObj = orders.find(o => o.uid === editingInvoiceUid || o.orderNumber === editingInvoiceUid);
+        if (existingOrderObj) {
+          orderNo = existingOrderObj.orderNumber;
+          invoiceNumber = existingOrderObj.invoiceNumber || buildInvoiceNumber(new Date(), orderNo);
+        }
+      }
+
       const orderType = document.getElementById("orderType").value;
       const tableNumber = document.getElementById("tableNumber").value;
-      const deliveryTime = orderType.startsWith("Delivery")
+      const manualDeliveryTime = orderType.startsWith("Delivery")
         ? (document.getElementById("manualDeliveryTime").value || "").trim()
         : "";
       const paymentMethod = document.getElementById("paymentMethod").value || "Cash";
-      const { sub, disc, tax, extra, grand, loyaltyPizzaOnly } = computeTotals();
-      const now = new Date();
-      const dateOnlyStr = now.toLocaleDateString();
-      const timeOnlyStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      const todayIso = getTodayIso();
+      const customer = document.getElementById("cName").value.trim() || "Walk-in";
+      const mobile = document.getElementById("cMobile").value.trim() || "N/A";
+      const { sub, dPct, extra, disc, tax, grand } = calculateBillTotals();
+
+      const nowObj = new Date();
+      if (!invoiceNumber) {
+        invoiceNumber = buildInvoiceNumber(nowObj, orderNo);
+      }
+      const dateOnlyStr = existingOrderObj ? (existingOrderObj.dateOnly || existingOrderObj.date || nowObj.toLocaleDateString()) : nowObj.toLocaleDateString();
+      const timeOnlyStr = nowObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const dateIsoStr = existingOrderObj ? (existingOrderObj.dateIso || getTodayIso()) : getTodayIso();
 
       const billedLines = bill.map(b => ({
-        code: b.code || "",
+        code: b.code,
         category: b.category || "",
         name: b.name,
         qty: b.qty,
@@ -6164,111 +5650,80 @@
         lineTotal: b.price * b.qty
       }));
 
-      let finalOrderCode = "";
-      let finalInvoiceNo = "";
-      let savedRecord = null;
+      const billDataObj = {
+        uid: existingOrderObj ? existingOrderObj.uid : ("ORD-" + Date.now() + "-" + Math.floor(Math.random() * 10000)),
+        invoiceNumber,
+        orderNumber: orderNo,
+        dateOnly: dateOnlyStr,
+        timeOnly: timeOnlyStr,
+        dateIso: dateIsoStr,
+        orderType,
+        tableNumber,
+        deliveryTime: manualDeliveryTime,
+        paymentMethod,
+        customer,
+        mobile,
+        loyaltyCardCode: activeLoyaltyMemberCode || null,
+        loyaltyPizzaOnly: Boolean(activeLoyaltyMemberCode),
+        items: billedLines,
+        subtotal: sub,
+        discount: disc,
+        tax,
+        extraCharges: extra,
+        total: grand,
+        cancelled: false,
+        timestamp: `${dateOnlyStr} ${timeOnlyStr}`
+      };
 
-      if (editingInvoiceUid) {
-        const existingIdx = orders.findIndex(o => o.uid === editingInvoiceUid || o.orderNumber === editingInvoiceUid);
-        if (existingIdx !== -1) {
-          const prev = orders[existingIdx];
-          finalOrderCode = prev.orderNumber;
-          finalInvoiceNo = prev.invoiceNumber || buildInvoiceNumber(now, finalOrderCode);
-          savedRecord = {
-            ...prev,
-            customer: cust,
-            mobile,
-            orderType,
-            tableNumber,
-            deliveryTime,
-            paymentMethod,
-            items: billedLines,
-            subtotal: sub,
-            discount: disc,
-            loyaltyPizzaOnly,
-            tax,
-            extraCharges: extra,
-            total: grand,
-            editedAt: timeOnlyStr
-          };
-          orders[existingIdx] = savedRecord;
-        }
+      buildReceiptAndKotBlocks(billDataObj);
+
+      latestReceiptText = [
+        RESTAURANT_INFO.welcomeTag,
+        RESTAURANT_INFO.name,
+        `${RESTAURANT_INFO.addressLine1} ${RESTAURANT_INFO.addressLine2}`,
+        `Invoice #: ${invoiceNumber}`,
+        `ORDER #${orderNo}`,
+        `Date: ${dateOnlyStr} | Time: ${timeOnlyStr}`,
+        `Service: ${orderType}`,
+        tableNumber !== "No Table" ? `Table: ${tableNumber}` : null,
+        manualDeliveryTime ? `Delivery Time: ${manualDeliveryTime}` : null,
+        `Payment: ${paymentMethod}`,
+        `Customer: ${customer} | Mobile: ${mobile}`,
+        "----------------------------------------",
+        ...billedLines.map(b => `[${b.code}] ${b.name} x${b.qty} = PKR ${b.lineTotal.toFixed(2)}`),
+        "----------------------------------------",
+        `Subtotal: PKR ${sub.toFixed(2)}`,
+        `${activeLoyaltyMemberCode ? "Pizza Loyalty Discount" : "Discount"} (${dPct}%): PKR ${disc.toFixed(2)}`,
+        `Tax: PKR ${tax.toFixed(2)}`,
+        extra > 0 ? `Extra Charges: PKR ${extra.toFixed(2)}` : null,
+        `TOTAL (${paymentMethod.toUpperCase()}): PKR ${grand.toFixed(2)}`,
+        "----------------------------------------",
+        RESTAURANT_INFO.deliveryNote,
+        `Ph: ${RESTAURANT_INFO.phone}`,
+        RESTAURANT_INFO.devCredit,
+        RESTAURANT_INFO.devContact
+      ].filter(Boolean).join("\n");
+
+      if (existingOrderObj) {
+        const idx = orders.findIndex(o => o.uid === existingOrderObj.uid || o.orderNumber === existingOrderObj.orderNumber);
+        if (idx !== -1) orders[idx] = billDataObj;
         editingInvoiceUid = null;
         document.getElementById("editingInvoiceBanner").style.display = "none";
         document.getElementById("generateBillBtn").textContent = "Generate Bill";
       } else {
-        finalOrderCode = formatCode(orderCounter);
-        finalInvoiceNo = buildInvoiceNumber(now, finalOrderCode);
+        orders.push(billDataObj);
         orderCounter += 1;
 
-        savedRecord = {
-          uid: "ORD-" + Date.now() + "-" + Math.floor(Math.random() * 10000),
-          invoiceNumber: finalInvoiceNo,
-          orderNumber: finalOrderCode,
-          date: todayIso,
-          dateOnly: dateOnlyStr,
-          timeOnly: timeOnlyStr,
-          timestamp: `${dateOnlyStr} ${timeOnlyStr}`,
-          cashier: role,
-          customer: cust,
-          mobile,
-          orderType,
-          tableNumber,
-          deliveryTime,
-          paymentMethod,
-          items: billedLines,
-          subtotal: sub,
-          discount: disc,
-          loyaltyPizzaOnly,
-          tax,
-          extraCharges: extra,
-          total: grand
-        };
-        orders.push(savedRecord);
-
-        if (mobile !== "N/A" || activeLoyaltyMemberCode) {
-          const loyMember = loyaltyList.find(m =>
-            (activeLoyaltyMemberCode && m.code === activeLoyaltyMemberCode) ||
-            m.code === mobile ||
-            m.phone.replace(/\D/g, "") === mobile.replace(/\D/g, "")
-          );
-          if (loyMember) {
-            loyMember.ordersCount = Number(loyMember.ordersCount || 0) + 1;
-            loyMember.totalSpent = Number(loyMember.totalSpent || 0) + grand;
-            loyMember.points = Number(loyMember.points || 0) + Math.floor(grand / 100);
+        // Credit loyalty member points & spend if matched
+        if (activeLoyaltyMemberCode) {
+          const member = loyaltyList.find(m => m.code === activeLoyaltyMemberCode);
+          if (member) {
+            member.ordersCount = Number(member.ordersCount || 0) + 1;
+            member.totalSpent = Number(member.totalSpent || 0) + grand;
+            member.points = Number(member.points || 0) + Math.floor(grand / 100);
           }
         }
       }
-
-      buildReceiptAndKotBlocks(savedRecord);
-
-      const textLines = [
-        RESTAURANT_INFO.welcomeTag,
-        RESTAURANT_INFO.name,
-        `${RESTAURANT_INFO.addressLine1} ${RESTAURANT_INFO.addressLine2}`,
-        `ORDER #${finalOrderCode}`,
-        `Invoice #: ${finalInvoiceNo}`,
-        `Date: ${savedRecord.dateOnly || dateOnlyStr}`,
-        `Time: ${savedRecord.timeOnly || timeOnlyStr}`,
-        `Service: ${orderType}`,
-        tableNumber !== "No Table" ? `Table: ${tableNumber}` : null,
-        deliveryTime ? `Delivery Time: ${deliveryTime}` : null,
-        `Payment: ${paymentMethod}`,
-        `Customer: ${cust}`,
-        `Mobile: ${mobile}`,
-        "------------------------------------------",
-        ...billedLines.map(i => `[${i.code}] ${i.name} x${i.qty} = PKR ${i.lineTotal.toFixed(0)}`),
-        "------------------------------------------",
-        `Subtotal: PKR ${sub.toFixed(2)}`,
-        `${loyaltyPizzaOnly ? "Pizza Loyalty Disc" : "Discount"}: PKR ${disc.toFixed(2)}`,
-        `Tax: PKR ${tax.toFixed(2)}`,
-        extra > 0 ? `Extra Charges: PKR ${extra.toFixed(2)}` : null,
-        `TOTAL (${paymentMethod.toUpperCase()}): PKR ${grand.toFixed(2)}`,
-        "------------------------------------------",
-        `Thank you! ${RESTAURANT_INFO.deliveryNote} | Ph: ${RESTAURANT_INFO.phone}`,
-        `${RESTAURANT_INFO.devCredit} | ${RESTAURANT_INFO.devContact}`
-      ].filter(Boolean);
-      latestReceiptText = textLines.join("\n");
 
       bill = [];
       activeLoyaltyMemberCode = null;
@@ -6277,7 +5732,6 @@
       document.getElementById("dPct").value = "0";
       document.getElementById("extraCharges").value = "0";
       document.getElementById("manualDeliveryTime").value = "";
-      toggleDeliveryTimeField();
       updateLoyaltyBillBanner(null);
 
       renderBill();
@@ -6288,73 +5742,6 @@
         renderLoyalty();
       }
       await syncStore(false);
-
-      const statusEl = document.getElementById("dualPrintStatusMsg");
-      if (statusEl) {
-        statusEl.style.color = "var(--brand)";
-        statusEl.textContent = `Bill & KOT generated (#${finalOrderCode}). Choose Print or Share on WhatsApp below.`;
-      }
-    }
-
-    function renderMetrics() {
-      const todayIso = getTodayIso();
-      const todayOrders = orders.filter(o => !o.cancelled && o.date === todayIso);
-
-      let cashTotal = 0;
-      let cardTotal = 0;
-      let onlineTotal = 0;
-      let discountToday = 0;
-      let netToday = 0;
-
-      todayOrders.forEach(o => {
-        const amt = Number(o.total || 0);
-        const disc = Number(o.discount || 0);
-        netToday += amt;
-        discountToday += disc;
-
-        const pm = String(o.paymentMethod || "Cash");
-        if (pm === "Card") cardTotal += amt;
-        else if (pm === "Online") onlineTotal += amt;
-        else cashTotal += amt;
-      });
-
-      document.getElementById("mOrders").textContent = String(todayOrders.length);
-      document.getElementById("mCash").textContent = "PKR " + cashTotal.toFixed(2);
-      document.getElementById("mCard").textContent = "PKR " + cardTotal.toFixed(2);
-      document.getElementById("mOnline").textContent = "PKR " + onlineTotal.toFixed(2);
-      document.getElementById("mDiscountToday").textContent = "PKR " + discountToday.toFixed(2);
-      document.getElementById("mNet").textContent = "PKR " + netToday.toFixed(2);
-
-      const tbody = document.getElementById("todayPaymentRows");
-      if (!tbody) return;
-      tbody.innerHTML = "";
-
-      const allTodayOrders = orders.filter(o => o.date === todayIso);
-      if (allTodayOrders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No orders recorded yet today.</td></tr>`;
-        return;
-      }
-
-      [...allTodayOrders].reverse().forEach(o => {
-        const pm = o.paymentMethod || "Cash";
-        const pillClass = pm === "Card" ? "pill-card" : (pm === "Online" ? "pill-online" : "pill-paid");
-        const serviceInfo = o.tableNumber && o.tableNumber !== "No Table"
-          ? `${o.orderType || "Dine-In"} (${o.tableNumber})`
-          : `${o.orderType || "Dine-In"}${o.deliveryTime ? ` • ${o.deliveryTime}` : ""}`;
-        const cancelledBadge = o.cancelled ? ` <span class="status-pill pill-cancelled">CANCELLED</span>` : "";
-
-        const tr = document.createElement("tr");
-        if (o.cancelled) tr.style.opacity = "0.6";
-        tr.innerHTML = `
-          <td><b>#${o.orderNumber}</b>${cancelledBadge}</td>
-          <td>${o.customer || "Walk-in"}</td>
-          <td>${serviceInfo}</td>
-          <td><span class="status-pill ${pillClass}">${pm}</span></td>
-          <td style="color:var(--danger);">PKR ${Number(o.discount || 0).toFixed(2)}</td>
-          <td><b>PKR ${Number(o.total || 0).toFixed(2)}</b></td>
-        `;
-        tbody.appendChild(tr);
-      });
     }
 
     function saveReceiptTxt() {
@@ -6374,57 +5761,757 @@
         alert("Generate a bill first.");
         return;
       }
-      window.location.href = `mailto:?subject=Arham Hunger Box Order #${latestOrderNo || "000"}&body=${encodeURIComponent(latestReceiptText)}`;
+      window.location.href = `mailto:?subject=${encodeURIComponent("Arham Hunger Box Order #" + (latestOrderNo || "000"))}&body=${encodeURIComponent(latestReceiptText)}`;
+    }
+
+    /* ORDER TYPE & DELIVERY ANALYTICS */
+    function renderOrderAnalytics() {
+      const activeOrders = orders.filter(o => !o.cancelled);
+      let cDine = 0, rDine = 0;
+      let cTake = 0, rTake = 0;
+      let cDel = 0, rDel = 0;
+      let cCash = 0, rCash = 0;
+      let cCard = 0, rCard = 0;
+      let cOnl = 0, rOnl = 0;
+
+      activeOrders.forEach(o => {
+        const amt = Number(o.total || 0);
+        const ot = String(o.orderType || "Dine-In");
+        const pm = String(o.paymentMethod || "Cash");
+
+        if (ot.startsWith("Delivery")) {
+          cDel++; rDel += amt;
+        } else if (ot === "Takeaway") {
+          cTake++; rTake += amt;
+        } else {
+          cDine++; rDine += amt;
+        }
+
+        if (pm === "Card") {
+          cCard++; rCard += amt;
+        } else if (pm === "Online") {
+          cOnl++; rOnl += amt;
+        } else {
+          cCash++; rCash += amt;
+        }
+      });
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("countDineIn", String(cDine));
+      setTxt("revDineIn", "PKR " + rDine.toFixed(2));
+      setTxt("countTakeaway", String(cTake));
+      setTxt("revTakeaway", "PKR " + rTake.toFixed(2));
+      setTxt("countDelivery", String(cDel));
+      setTxt("revDelivery", "PKR " + rDel.toFixed(2));
+      setTxt("countCash", String(cCash));
+      setTxt("revCash", "PKR " + rCash.toFixed(2));
+      setTxt("countCard", String(cCard));
+      setTxt("revCard", "PKR " + rCard.toFixed(2));
+      setTxt("countOnline", String(cOnl));
+      setTxt("revOnline", "PKR " + rOnl.toFixed(2));
+    }
+
+    /* CUMULATIVE METRICS & SALES LOG (DOES NOT RESET DAILY — ONLY RESETS WHEN OWNER CLICKS RESET) */
+    function renderMetrics() {
+      const validOrders = orders.filter(o => !o.cancelled);
+
+      const cashTotal = validOrders
+        .filter(o => (o.paymentMethod || "Cash") === "Cash")
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const cardTotal = validOrders
+        .filter(o => o.paymentMethod === "Card")
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const onlineTotal = validOrders
+        .filter(o => o.paymentMethod === "Online")
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const totalDiscount = validOrders
+        .reduce((s, o) => s + Number(o.discount || 0), 0);
+
+      const netSalesTotal = validOrders
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+
+      document.getElementById("mOrders").textContent = validOrders.length;
+      document.getElementById("mCash").textContent = "PKR " + cashTotal.toFixed(2);
+      document.getElementById("mCard").textContent = "PKR " + cardTotal.toFixed(2);
+      document.getElementById("mOnline").textContent = "PKR " + onlineTotal.toFixed(2);
+      document.getElementById("mDiscountToday").textContent = "PKR " + totalDiscount.toFixed(2);
+      document.getElementById("mNet").textContent = "PKR " + netSalesTotal.toFixed(2);
+
+      const tbody = document.getElementById("todayPaymentRows");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No orders recorded yet.</td></tr>`;
+        return;
+      }
+
+      [...orders].reverse().forEach(o => {
+        const pm = o.paymentMethod || "Cash";
+        const pillClass = pm === "Card" ? "pill-card" : (pm === "Online" ? "pill-online" : "pill-paid");
+        const discVal = Number(o.discount || 0);
+        const isCancelled = Boolean(o.cancelled);
+        const tr = document.createElement("tr");
+        if (isCancelled) tr.style.opacity = "0.55";
+        tr.innerHTML = `
+          <td><b>#${o.orderNumber}</b> ${isCancelled ? `<span class="status-pill pill-cancelled">CANCELLED</span>` : ""}</td>
+          <td>${o.dateOnly || o.date || "-"}</td>
+          <td>${o.customer || "Walk-in"}</td>
+          <td>${o.tableNumber || "No Table"} (${o.orderType || "Dine-In"})</td>
+          <td><span class="status-pill ${pillClass}">${pm.toUpperCase()}</span></td>
+          <td style="color:${discVal > 0 ? "var(--danger)" : "var(--muted)"};">${discVal > 0 ? "- PKR " + discVal.toFixed(2) : "PKR 0.00"}</td>
+          <td style="text-decoration:${isCancelled ? "line-through" : "none"};"><b>PKR ${Number(o.total).toFixed(2)}</b></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* DAILY EXPENSES & MONTHLY PROFIT (NO DAILY SALES) */
+    async function addExpenseItem() {
+      if (!canManageAdminOrOwner()) return;
+      const title = document.getElementById("expTitle").value.trim();
+      const category = document.getElementById("expCategory").value;
+      const amount = Number(document.getElementById("expAmount").value);
+      const date = document.getElementById("expDate").value || getTodayIso();
+      const note = document.getElementById("expNote").value.trim();
+
+      if (!title || isNaN(amount) || amount <= 0) {
+        alert("Enter valid expense item description and amount.");
+        return;
+      }
+
+      const expInvNo = buildExpenseInvoiceNumber(date, expenseCounter);
+      expenseCounter += 1;
+
+      expensesList.unshift({
+        id: "EXP-" + Date.now(),
+        expenseInvoiceNo: expInvNo,
+        title,
+        category,
+        amount,
+        date,
+        note
+      });
+
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      document.getElementById("expNote").value = "";
+
+      renderExpenses();
+      await syncStore(false);
+    }
+
+    function clearExpenseDateFilter() {
+      const f = document.getElementById("expFilterDate");
+      if (f) f.value = "";
+      renderExpenses();
+    }
+
+    async function printExpenseReceipt(expId) {
+      const exp = expensesList.find(e => e.id === expId);
+      if (!exp) return;
+
+      const invNo = exp.expenseInvoiceNo || buildExpenseInvoiceNumber(exp.date, 0);
+      const voucherHtml = `
+        <div class="center line-dash">
+          <div class="bold" style="font-size:14px;">${RESTAURANT_INFO.name}</div>
+          <div style="font-size:9.5px;">${RESTAURANT_INFO.addressLine1} ${RESTAURANT_INFO.addressLine2}</div>
+          <div style="font-size:9.5px;">Ph: ${RESTAURANT_INFO.phone}</div>
+          <div class="bold" style="margin-top:4px; border:1px solid #000; padding:2px;">EXPENSE PAYMENT VOUCHER</div>
+        </div>
+        <div class="line-dash" style="font-size:10.5px;">
+          <div><strong>Expense Inv #:</strong> ${invNo}</div>
+          <div><strong>Date:</strong> ${exp.date}</div>
+          <div><strong>Category:</strong> ${exp.category}</div>
+          <div><strong>Item / Description:</strong> ${exp.title}</div>
+          ${exp.note ? `<div><strong>Notes:</strong> ${exp.note}</div>` : ""}
+        </div>
+        <div class="row-flex bold line-solid" style="font-size:12px;">
+          <span>AMOUNT PAID:</span>
+          <span>PKR ${Number(exp.amount).toFixed(2)}</span>
+        </div>
+        <div class="center" style="margin-top:8px; font-size:9.5px;">
+          Authorized By: ${loggedInUsername.toUpperCase()} (${role})<br />
+          ${RESTAURANT_INFO.devCredit}
+        </div>
+      `;
+
+      await printCustomThermalVoucher(voucherHtml);
+    }
+
+    async function removeExpenseItem(id) {
+      if (!canManageAdminOrOwner()) return;
+      if (!confirm("Delete this expense record?")) return;
+      expensesList = expensesList.filter(e => e.id !== id);
+      renderExpenses();
+      await syncStore(false);
+    }
+
+    function renderExpenses() {
+      const todayStr = getTodayIso();
+      const now = new Date();
+      const sevenDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6).toISOString().slice(0, 10);
+      const currentMonthPrefix = todayStr.slice(0, 7);
+
+      const nextBadge = document.getElementById("nextExpenseInvBadge");
+      const entryDateVal = document.getElementById("expDate")?.value || todayStr;
+      if (nextBadge) nextBadge.textContent = buildExpenseInvoiceNumber(entryDateVal, expenseCounter);
+
+      let todayTotal = 0;
+      let weeklyTotal = 0;
+      let monthlyTotal = 0;
+
+      expensesList.forEach(exp => {
+        const amt = Number(exp.amount) || 0;
+        if (exp.date === todayStr) todayTotal += amt;
+        if (exp.date >= sevenDaysAgo && exp.date <= todayStr) weeklyTotal += amt;
+        if (exp.date.startsWith(currentMonthPrefix)) monthlyTotal += amt;
+      });
+
+      document.getElementById("expToday").textContent = "PKR " + todayTotal.toFixed(2);
+      document.getElementById("expWeekly").textContent = "PKR " + weeklyTotal.toFixed(2);
+      document.getElementById("expMonthly").textContent = "PKR " + monthlyTotal.toFixed(2);
+      document.getElementById("expCount").textContent = String(expensesList.length);
+
+      // Monthly Profit Calculation (Monthly Sales - Paid Salaries - Monthly Expenses)
+      const selectedMonthPrefix = document.getElementById("profitLookupMonth")?.value || currentMonthPrefix;
+      const monthlySelectedExpenses = expensesList
+        .filter(e => e.date.startsWith(selectedMonthPrefix))
+        .reduce((s, e) => s + Number(e.amount || 0), 0);
+
+      const monthlySelectedSales = orders
+        .filter(o => !o.cancelled && (o.dateIso || getTodayIso()).startsWith(selectedMonthPrefix))
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const paidSalaries = staffList
+        .filter(st => st.salaryPaid)
+        .reduce((s, st) => s + Number(st.salary || 0), 0);
+
+      const monthlyNetProfit = monthlySelectedSales - paidSalaries - monthlySelectedExpenses;
+
+      document.getElementById("pMonthlySales").textContent = "PKR " + monthlySelectedSales.toFixed(2);
+      document.getElementById("pSalaries").textContent = "- PKR " + paidSalaries.toFixed(2);
+      document.getElementById("pMonthlyExpenses").textContent = "- PKR " + monthlySelectedExpenses.toFixed(2);
+
+      const mRemEl = document.getElementById("pMonthlyRemaining");
+      mRemEl.textContent = "PKR " + monthlyNetProfit.toFixed(2);
+      mRemEl.style.color = monthlyNetProfit >= 0 ? "var(--brand)" : "var(--danger)";
+
+      const filterDate = document.getElementById("expFilterDate")?.value || "";
+      const visibleExpenses = filterDate
+        ? expensesList.filter(e => e.date === filterDate)
+        : expensesList;
+
+      const tbody = document.getElementById("expenseRows");
+      tbody.innerHTML = "";
+      if (visibleExpenses.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">No expenses found for selected filter.</td></tr>`;
+        return;
+      }
+
+      visibleExpenses.forEach((exp, idx) => {
+        const invLabel = exp.expenseInvoiceNo || buildExpenseInvoiceNumber(exp.date, idx);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="order-tag">${invLabel}</span></td>
+          <td>${exp.date}</td>
+          <td><b>${exp.title}</b></td>
+          <td>${exp.category}</td>
+          <td>${exp.note || "-"}</td>
+          <td style="color:var(--danger); font-weight:700;">PKR ${Number(exp.amount).toFixed(2)}</td>
+          <td>
+            <div class="btn-group">
+              <button class="btn-sky btn-sm" onclick="printExpenseReceipt('${exp.id}')">Print</button>
+              <button class="btn-red btn-sm" onclick="removeExpenseItem('${exp.id}')">Delete</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* STAFF MANAGEMENT & INDIVIDUAL PAYROLL SLIP PRINT */
+    async function addStaffMember() {
+      if (!canManageAdminOrOwner()) return;
+      const name = document.getElementById("stName").value.trim();
+      const roleTitle = document.getElementById("stRole").value;
+      const phone = document.getElementById("stPhone").value.trim();
+      const salary = Number(document.getElementById("stSalary").value);
+
+      if (!name || !phone || isNaN(salary) || salary < 0) {
+        alert("Enter Staff Name, Mobile Number, and Salary.");
+        return;
+      }
+
+      const nextId = "STF-" + String(staffList.length + 1).padStart(3, "0");
+      staffList.push({
+        id: nextId,
+        name,
+        role: roleTitle,
+        phone,
+        salary,
+        salaryPaid: false,
+        suspended: false
+      });
+
+      document.getElementById("stName").value = "";
+      document.getElementById("stPhone").value = "";
+      document.getElementById("stSalary").value = "";
+      renderStaff();
+      renderExpenses();
+      await syncStore(false);
+    }
+
+    async function toggleSalaryStatus(id) {
+      if (!canManageAdminOrOwner()) return;
+      const st = staffList.find(s => s.id === id);
+      if (!st) return;
+      st.salaryPaid = !st.salaryPaid;
+      renderStaff();
+      renderExpenses();
+      await syncStore(false);
+    }
+
+    async function toggleSuspendStatus(id) {
+      if (!canManageAdminOrOwner()) return;
+      const st = staffList.find(s => s.id === id);
+      if (!st) return;
+      st.suspended = !st.suspended;
+      renderStaff();
+      await syncStore(false);
+    }
+
+    async function resetMonthlySalaries() {
+      if (!canManageAdminOrOwner()) return;
+      if (!confirm("Mark all staff salaries as Unpaid for the new month?")) return;
+      staffList.forEach(s => { s.salaryPaid = false; });
+      renderStaff();
+      renderExpenses();
+      await syncStore(false);
+    }
+
+    async function printStaffPayrollSlip(staffId) {
+      const st = staffList.find(s => s.id === staffId);
+      if (!st) return;
+
+      const todayIso = getTodayIso();
+      const monthPrefix = todayIso.slice(0, 7);
+      let presentDays = 0;
+      let absentDays = 0;
+
+      Object.keys(attendanceRecords).forEach(dateKey => {
+        if (dateKey.startsWith(monthPrefix) && attendanceRecords[dateKey]?.submitted && attendanceRecords[dateKey]?.records) {
+          const val = attendanceRecords[dateKey].records[st.id];
+          if (val === "Present") presentDays++;
+          else if (val === "Absent") absentDays++;
+        }
+      });
+
+      const slipHtml = `
+        <div class="center line-dash">
+          <div class="bold" style="font-size:14px;">${RESTAURANT_INFO.name}</div>
+          <div style="font-size:9.5px;">${RESTAURANT_INFO.addressLine1} ${RESTAURANT_INFO.addressLine2}</div>
+          <div style="font-size:9.5px;">Ph: ${RESTAURANT_INFO.phone}</div>
+          <div class="bold" style="margin-top:4px; border:1px solid #000; padding:2px;">STAFF SALARY PAYROLL SLIP</div>
+        </div>
+        <div class="line-dash" style="font-size:10.5px;">
+          <div><strong>Staff ID:</strong> ${st.id}</div>
+          <div><strong>Name:</strong> ${st.name}</div>
+          <div><strong>Position:</strong> ${st.role}</div>
+          <div><strong>Mobile:</strong> ${st.phone}</div>
+          <div><strong>Duty Status:</strong> ${st.suspended ? "SUSPENDED" : "ACTIVE"}</div>
+          <div><strong>Month (${monthPrefix}):</strong> Present: ${presentDays} | Absent: ${absentDays}</div>
+          <div><strong>Print Date:</strong> ${todayIso}</div>
+        </div>
+        <div class="line-solid" style="font-size:11.5px;">
+          <div class="row-flex bold"><span>MONTHLY SALARY:</span><span>PKR ${Number(st.salary).toFixed(2)}</span></div>
+          <div class="row-flex bold"><span>PAYMENT STATUS:</span><span>${st.salaryPaid ? "PAID" : "UNPAID"}</span></div>
+        </div>
+        <div class="center" style="margin-top:10px; font-size:9.5px;">
+          Staff Signature: ___________________<br /><br />
+          Manager / Owner: ${loggedInUsername.toUpperCase()}<br />
+          ${RESTAURANT_INFO.devCredit}
+        </div>
+      `;
+
+      await printCustomThermalVoucher(slipHtml);
+    }
+
+    async function removeStaffMember(id) {
+      if (!canManageAdminOrOwner()) return;
+      if (!confirm("Remove this staff member?")) return;
+      staffList = staffList.filter(s => s.id !== id);
+      renderStaff();
+      renderExpenses();
+      await syncStore(false);
+    }
+
+    function renderStaff() {
+      const tbody = document.getElementById("staffRows");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      let activeCount = 0;
+      let suspendedCount = 0;
+      let paidCount = 0;
+      let unpaidCount = 0;
+
+      staffList.forEach(st => {
+        if (st.suspended) suspendedCount++;
+        else activeCount++;
+        if (st.salaryPaid) paidCount++;
+        else unpaidCount++;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><b>${st.id}</b></td>
+          <td>${st.name}</td>
+          <td>${st.role}</td>
+          <td>${st.phone}</td>
+          <td>PKR ${Number(st.salary).toFixed(2)}</td>
+          <td><span class="status-pill ${st.salaryPaid ? "pill-paid" : "pill-unpaid"}">${st.salaryPaid ? "Paid" : "Unpaid"}</span></td>
+          <td><span class="status-pill ${st.suspended ? "pill-suspended" : "pill-active"}">${st.suspended ? "Suspended" : "Active"}</span></td>
+          <td>
+            <div class="btn-group">
+              <button class="btn-brand btn-sm" onclick="toggleSalaryStatus('${st.id}')">${st.salaryPaid ? "Mark Unpaid" : "Mark Paid"}</button>
+              <button class="btn-amber btn-sm" onclick="toggleSuspendStatus('${st.id}')">${st.suspended ? "Activate" : "Suspend"}</button>
+              <button class="btn-sky btn-sm" onclick="printStaffPayrollSlip('${st.id}')">Print Payroll</button>
+              <button class="btn-red btn-sm" onclick="removeStaffMember('${st.id}')">Remove</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("sTotal").textContent = String(staffList.length);
+      document.getElementById("sActive").textContent = String(activeCount);
+      document.getElementById("sSuspended").textContent = String(suspendedCount);
+      document.getElementById("sPayrollSummary").textContent = `${paidCount} Paid / ${unpaidCount} Unpaid`;
+    }
+
+    /* STAFF ATTENDANCE (PRESENT / ABSENT • LOCKED AFTER SUBMIT • OWNER MONTHLY RESET) */
+    function renderOwnerAttendanceSummary() {
+      const strip = document.getElementById("ownerTodayAttendanceStrip");
+      if (!strip) return;
+      const todayIso = getTodayIso();
+      const dayData = attendanceRecords[todayIso];
+
+      if (!dayData || !dayData.submitted) {
+        strip.innerHTML = `<span style="color:var(--accent); font-weight:700;">Today (${todayIso}): Attendance has NOT been submitted yet by Admin.</span>`;
+        return;
+      }
+
+      const recs = dayData.records || {};
+      let present = 0, absent = 0;
+      const details = staffList.map(st => {
+        const status = recs[st.id] || "Present";
+        if (status === "Present") present++;
+        else absent++;
+        return `<span class="status-pill ${status === "Present" ? "pill-paid" : "pill-suspended"}" style="margin:2px;">${st.name}: ${status}</span>`;
+      }).join(" ");
+
+      strip.innerHTML = `
+        <div style="margin-bottom:6px;">
+          <strong>Date:</strong> ${todayIso} &nbsp;|&nbsp;
+          <span style="color:var(--brand); font-weight:800;">Present: ${present}</span> &nbsp;|&nbsp;
+          <span style="color:var(--danger); font-weight:800;">Absent: ${absent}</span> &nbsp;|&nbsp;
+          <small style="color:var(--muted);">Submitted by ${dayData.submittedBy || "Admin"} at ${dayData.submittedAt || ""}</small>
+        </div>
+        <div>${details || "No staff registered."}</div>
+      `;
+    }
+
+    function setDraftAttendanceStatus(staffId, status) {
+      const dateStr = document.getElementById("attendanceDatePicker")?.value || getTodayIso();
+      if (attendanceRecords[dateStr] && attendanceRecords[dateStr].submitted) return;
+      draftAttendanceMap[staffId] = status;
+      renderAttendanceSheet();
+    }
+
+    function renderAttendanceSheet() {
+      const tbody = document.getElementById("attendanceRows");
+      if (!tbody) return;
+
+      const picker = document.getElementById("attendanceDatePicker");
+      const dateStr = picker?.value || getTodayIso();
+      if (picker && !picker.value) picker.value = dateStr;
+
+      document.getElementById("attSelectedDateCard").textContent = dateStr;
+      document.getElementById("attendanceStatusMsg").textContent = "";
+
+      const savedDay = attendanceRecords[dateStr];
+      const isLocked = Boolean(savedDay && savedDay.submitted);
+
+      const lockBanner = document.getElementById("attendanceLockBanner");
+      const lockBannerText = document.getElementById("attendanceLockBannerText");
+      const submitBtn = document.getElementById("submitAttendanceBtn");
+      const lockCard = document.getElementById("attLockStatusCard");
+
+      if (isLocked) {
+        lockBanner.style.display = "flex";
+        lockBannerText.textContent = `Attendance for ${dateStr} is SUBMITTED & LOCKED (Submitted by ${savedDay.submittedBy || "Admin"} at ${savedDay.submittedAt || ""}).`;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Attendance Locked (Already Submitted)";
+        lockCard.textContent = "Locked (Submitted)";
+        lockCard.style.color = "var(--danger)";
+      } else {
+        lockBanner.style.display = "none";
+        submitBtn.disabled = staffList.length === 0;
+        submitBtn.textContent = "Submit & Lock Attendance Permanently";
+        lockCard.textContent = "Open / Editable";
+        lockCard.style.color = "var(--brand)";
+      }
+
+      let presentCount = 0;
+      let absentCount = 0;
+      tbody.innerHTML = "";
+
+      if (staffList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No staff members registered yet. Add staff in Staff section first.</td></tr>`;
+        document.getElementById("attPresentCount").textContent = "0";
+        document.getElementById("attAbsentCount").textContent = "0";
+        return;
+      }
+
+      staffList.forEach(st => {
+        const currentVal = isLocked
+          ? ((savedDay.records && savedDay.records[st.id]) || "Present")
+          : (draftAttendanceMap[st.id] || "Present");
+
+        if (!isLocked) draftAttendanceMap[st.id] = currentVal;
+        if (currentVal === "Present") presentCount++;
+        else absentCount++;
+
+        const controlHtml = isLocked
+          ? `<span class="status-pill ${currentVal === "Present" ? "pill-paid" : "pill-suspended"}">${currentVal.toUpperCase()} (LOCKED)</span>`
+          : `
+            <div class="att-radio-group">
+              <button type="button" class="att-btn present ${currentVal === "Present" ? "active" : ""}" onclick="setDraftAttendanceStatus('${st.id}', 'Present')">Present</button>
+              <button type="button" class="att-btn absent ${currentVal === "Absent" ? "active" : ""}" onclick="setDraftAttendanceStatus('${st.id}', 'Absent')">Absent</button>
+            </div>
+          `;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><b>${st.id}</b></td>
+          <td><b>${st.name}</b></td>
+          <td>${st.role}</td>
+          <td><span class="status-pill ${st.suspended ? "pill-suspended" : "pill-active"}">${st.suspended ? "Suspended" : "Active"}</span></td>
+          <td>${controlHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("attPresentCount").textContent = String(presentCount);
+      document.getElementById("attAbsentCount").textContent = String(absentCount);
+    }
+
+    async function submitDailyAttendance() {
+      if (!canManageAdminOrOwner()) return;
+      const dateStr = document.getElementById("attendanceDatePicker")?.value || getTodayIso();
+      if (attendanceRecords[dateStr] && attendanceRecords[dateStr].submitted) {
+        alert("Attendance for this date is already submitted and locked.");
+        return;
+      }
+      if (staffList.length === 0) return;
+
+      if (!confirm(`Submit and permanently lock staff attendance for ${dateStr}? Once submitted, it cannot be edited.`)) return;
+
+      const finalMap = {};
+      staffList.forEach(st => {
+        finalMap[st.id] = draftAttendanceMap[st.id] || "Present";
+      });
+
+      attendanceRecords[dateStr] = {
+        submitted: true,
+        submittedBy: `${loggedInUsername} (${role})`,
+        submittedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        records: finalMap
+      };
+
+      draftAttendanceMap = {};
+      renderAttendanceSheet();
+      renderOwnerAttendanceSummary();
+      await syncStore(false);
+
+      const msg = document.getElementById("attendanceStatusMsg");
+      if (msg) {
+        msg.style.color = "var(--brand)";
+        msg.textContent = `Attendance for ${dateStr} submitted, locked, and live-synced to Owner Dashboard!`;
+      }
+    }
+
+    async function resetMonthlyAttendanceOwnerOnly() {
+      if (role !== "OWNER") {
+        alert("Only the Owner can reset monthly attendance records.");
+        return;
+      }
+      if (!confirm("OWNER CONFIRMATION: Reset ALL monthly staff attendance records so a fresh month can start?")) return;
+      attendanceRecords = { _resetEpoch: Date.now() };
+      draftAttendanceMap = {};
+      renderAttendanceSheet();
+      renderOwnerAttendanceSummary();
+      await syncStore(false);
+      const msg = document.getElementById("attendanceStatusMsg");
+      if (msg) {
+        msg.style.color = "var(--brand)";
+        msg.textContent = "All monthly attendance records have been reset by the Owner.";
+      }
+    }
+
+    /* ADMIN MENU MANAGEMENT (SYNCS TO ALL DEVICES IN 1 SECOND) */
+    async function upsertMenuItem() {
+      if (role !== "ADMIN") return;
+      const name = document.getElementById("mName").value.trim();
+      const category = document.getElementById("mCat").value.trim();
+      const price = Number(document.getElementById("mPrice").value);
+      if (!name || !category || isNaN(price) || price <= 0) {
+        alert("Enter valid Item Name, Category, and Price.");
+        return;
+      }
+      const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.category = category;
+        existing.price = price;
+        existing.updatedAt = Date.now();
+        if (Array.isArray(existing.variants) && existing.variants.length) {
+          existing.variants[0].price = price;
+        }
+      } else {
+        const nextId = items.length ? Math.max(...items.map(i => i.id)) + 1 : 1;
+        items.push({ id: nextId, code: formatCode(nextId), name, category, price, updatedAt: Date.now() });
+      }
+      document.getElementById("mName").value = "";
+      document.getElementById("mCat").value = "";
+      document.getElementById("mPrice").value = "";
+      renderCategories();
+      renderMenu();
+      await syncStore(false);
+    }
+
+    async function saveLoginSecurityMode() {
+      if (!canManageAdminOrOwner()) return;
+      const modeSel = document.getElementById("loginModeSettingSelect");
+      if (!modeSel) return;
+      auth.LOGIN_MODE = modeSel.value;
+      applyLoginScreenModeUI();
+      await syncStore(false);
+      const msg = document.getElementById("passMsg");
+      msg.style.color = "var(--brand)";
+      msg.textContent = `Login Mode updated to: ${modeSel.options[modeSel.selectedIndex].text}`;
+    }
+
+    async function savePasswords() {
+      if (!canManageAdminOrOwner()) return;
+      const isOwner = role === "OWNER";
+
+      const oPin = isOwner ? document.getElementById("updOwnerPin").value.trim() : auth.OWNER_PIN;
+      const aPin = document.getElementById("updAdminPin").value.trim();
+      const cPin = document.getElementById("updCashierPin").value.trim();
+      const wPin = document.getElementById("updWaiterPin").value.trim();
+
+      const oUser = isOwner ? document.getElementById("updOwnerUser").value.trim() : auth.OWNER_USER;
+      const aUser = document.getElementById("updAdminUser").value.trim();
+      const cUser = document.getElementById("updCashierUser").value.trim();
+      const wUser = document.getElementById("updWaiterUser").value.trim();
+
+      const oPass = isOwner ? document.getElementById("updOwner").value.trim() : "";
+      const aPass = document.getElementById("updAdmin").value.trim();
+      const cPass = document.getElementById("updCashier").value.trim();
+      const wPass = document.getElementById("updWaiter").value.trim();
+      const pin = document.getElementById("updPin").value.trim();
+      const msg = document.getElementById("passMsg");
+
+      if ((isOwner && oPin && !/^\d{4}$/.test(oPin)) || (aPin && !/^\d{4}$/.test(aPin)) || (cPin && !/^\d{4}$/.test(cPin)) || (wPin && !/^\d{4}$/.test(wPin))) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "All Quick Login PINs must be exactly 4 digits.";
+        return;
+      }
+
+      const pinSet = new Set([oPin || auth.OWNER_PIN, aPin || auth.ADMIN_PIN, cPin || auth.CASHIER_PIN, wPin || auth.WAITER_PIN]);
+      if (pinSet.size < 4) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Owner, Admin, Cashier, and Waiter must each have a unique 4-digit PIN.";
+        return;
+      }
+
+      if (isOwner && oPin) auth.OWNER_PIN = oPin;
+      if (aPin) auth.ADMIN_PIN = aPin;
+      if (cPin) auth.CASHIER_PIN = cPin;
+      if (wPin) auth.WAITER_PIN = wPin;
+
+      if (isOwner && oUser) auth.OWNER_USER = oUser;
+      if (aUser) auth.ADMIN_USER = aUser;
+      if (cUser) auth.CASHIER_USER = cUser;
+      if (wUser) auth.WAITER_USER = wUser;
+
+      if (isOwner && oPass.length >= 4) auth.OWNER = oPass;
+      if (aPass.length >= 4) auth.ADMIN = aPass;
+      if (cPass.length >= 4) auth.CASHIER = cPass;
+      if (wPass.length >= 4) auth.WAITER = wPass;
+      if (pin.length >= 4) auth.RECOVERY_PIN = pin;
+
+      document.getElementById("updOwner").value = "";
+      document.getElementById("updAdmin").value = "";
+      document.getElementById("updCashier").value = "";
+      document.getElementById("updWaiter").value = "";
+
+      await syncStore(false);
+      msg.style.color = "var(--brand)";
+      msg.textContent = isOwner
+        ? "All Owner, Admin, Cashier & Waiter credentials & PINs updated!"
+        : "Admin, Cashier & Waiter credentials & PINs updated! (Owner credentials remain protected).";
     }
 
     function downloadSalesCsv() {
       if (!canManageAdminOrOwner()) return;
-      if (!orders.length) {
-        alert("No sales records available.");
+      if (orders.length === 0) {
+        alert("No sales recorded yet.");
         return;
       }
-      const rows = [["Invoice#", "Order#", "Status", "Date", "Time", "Cashier", "Customer", "Mobile", "OrderType", "Table", "DeliveryTime", "PaymentMethod", "Subtotal", "Discount", "Tax", "ExtraCharges", "Total"]];
-      orders.forEach(o => rows.push([
+      const header = ["Invoice Number", "Order Number", "Status", "Date", "Time", "Service Type", "Table", "Delivery Time", "Payment Method", "Customer", "Mobile", "Loyalty Card", "Subtotal", "Discount", "Tax", "Extra Charges", "Total"];
+      const rows = orders.map(o => [
         o.invoiceNumber || `INV-${o.orderNumber}`,
-        `#${o.orderNumber}`,
+        o.orderNumber,
         o.cancelled ? "CANCELLED" : "ACTIVE",
         o.dateOnly || o.date || "",
         o.timeOnly || o.timestamp || "",
-        o.cashier,
-        `"${String(o.customer || "").replace(/"/g, '""')}"`,
-        `"${String(o.mobile || "N/A").replace(/"/g, '""')}"`,
-        `"${o.orderType || "Dine-In"}"`,
-        `"${o.tableNumber || "No Table"}"`,
-        `"${o.deliveryTime || ""}"`,
-        `"${o.paymentMethod || "Cash"}"`,
-        o.subtotal || o.total,
-        o.discount || 0,
-        o.tax || 0,
-        o.extraCharges || 0,
-        o.total
-      ]));
-      const csv = rows.map(r => r.join(",")).join("\n");
+        o.orderType || "Dine-In",
+        o.tableNumber || "No Table",
+        o.deliveryTime || "",
+        o.paymentMethod || "Cash",
+        o.customer,
+        o.mobile,
+        o.loyaltyCardCode || "",
+        Number(o.subtotal || 0).toFixed(2),
+        Number(o.discount || 0).toFixed(2),
+        Number(o.tax || 0).toFixed(2),
+        Number(o.extraCharges || 0).toFixed(2),
+        Number(o.total).toFixed(2)
+      ]);
+      const csv = [header, ...rows].map(r => r.map(v => `"${String(v ?? "").replaceAll('"', '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `arham_hunger_box_sales_${getTodayIso()}.csv`;
+      a.download = "Arham_Hunger_Box_Sales.csv";
       a.click();
     }
 
-    /* OWNER EXCLUSIVE: RESET POS & EXPENSES DATA ONLY (STAFF, ATTENDANCE & LOYALTY STAY SAFE) */
     async function wipeSalesData() {
       if (role !== "OWNER") {
-        alert("Access Denied: Only the Owner can reset POS & Expenses data.");
+        alert("Only the Owner can reset POS & Expenses records.");
         return;
       }
+      if (!confirm("OWNER CONFIRMATION: Permanently delete all POS sales, Cumulative Totals (Orders, Cash, Card, Online, Discount, Sales), Order Type Analytics, order numbers (#000), and Expenses records? (Staff, Attendance & Loyalty records remain safe)")) return;
 
-      const wipeBtn = document.getElementById("wipeBtn");
-      const statusEl = document.getElementById("resetStatusMsg");
-      if (wipeBtn) wipeBtn.disabled = true;
+      const btn = document.getElementById("wipeBtn");
+      const msg = document.getElementById("resetStatusMsg");
+      if (btn) btn.disabled = true;
 
       try {
         isCloudSyncLocked = true;
-
         orders = [];
         orderCounter = 0;
         expensesList = [];
@@ -6440,8 +6527,6 @@
         latestKitchenKotHtml = "";
         latestOrderNo = null;
         latestBillDataObj = null;
-        lastAlertCount = 0;
-        lastKnownOrderCount = 0;
 
         localStorage.removeItem(DB.SALES);
         localStorage.removeItem(DB.ORDER_SEQ);
@@ -6452,33 +6537,42 @@
         localStorage.removeItem(DB.DISMISSED_IDS);
 
         saveLocalCache();
+        await pushToCloud(true);
 
         updateOrderBadge();
+        renderBill();
         renderMetrics();
         renderOrderAnalytics();
+        renderLiveWaiterCalls();
+        renderLiveTableOrders();
         renderExpenses();
-        renderLoyalty();
-        renderStaff();
-        renderAttendanceSheet();
 
-        const lookupInput = document.getElementById("invoiceSearchInput");
-        if (lookupInput) lookupInput.value = "";
-        const lookupBox = document.getElementById("invoiceLookupResultArea");
-        if (lookupBox) {
-          lookupBox.style.display = "none";
-          lookupBox.innerHTML = "";
-        }
+        document.getElementById("invoiceContainer").innerHTML = `
+          <div class="invoice-banner">
+            <div class="welcome-ahb-tag">WELCOME TO AHB</div>
+            <div class="receipt-logo-box">
+              <img src="ahb_logo.png" alt="AHB" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:12px;&quot;>AHB</span>';" />
+            </div>
+            <div class="invoice-brand-title">ARHAM HUNGER BOX</div>
+            <div class="invoice-sub">
+              Al Madina Market, Basement Floor,<br />
+              Kheshgi Payan Chowk, Nowshera
+            </div>
+          </div>
+          <p style="text-align:center; color:#475569; margin:12px 0; font-size:10px;">Click "Generate Bill" above to preview Final Bill here.</p>
+        `;
 
-        if (cloudBaseUrl) {
-          await pushToCloud(true);
-        }
+        document.getElementById("kitchenKotContainer").innerHTML = `
+          <div class="kot-preview-header">KITCHEN KOT TICKET</div>
+          <p style="text-align:center; color:#475569; margin:10px 0; font-size:10px;">Kitchen ticket appears here when bill is generated.</p>
+        `;
 
-        if (statusEl) {
-          statusEl.style.color = "var(--brand)";
-          statusEl.textContent = "All POS sales, Today's Orders, Analytics, Order #000 & Expenses have been reset! Staff, Attendance & Loyalty records remain safe.";
+        if (msg) {
+          msg.style.color = "var(--brand)";
+          msg.textContent = "All POS sales, Cumulative Totals, Order Analytics & Expenses have been reset to 0!";
         }
       } finally {
-        if (wipeBtn) wipeBtn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     }
 
