@@ -1123,8 +1123,7 @@
       .summary-strip,
       #liveWaiterCallsBox,
       #liveTableOrdersBox,
-      #sectionLOYALTY,
-      #sectionATTENDANCE {
+      #sectionLOYALTY {
         display: none !important;
       }
 
@@ -1387,9 +1386,6 @@
           <button type="button" id="payCashBtn" class="cust-choice-btn pay-active" onclick="selectCustPaymentMethod('Cash')">
             Cash Payment<br><small style="font-weight:600; opacity:0.85;">کیش پیمنٹ</small>
           </button>
-          <button type="button" id="payCardBtn" class="cust-choice-btn" onclick="selectCustPaymentMethod('Card')">
-            Card Payment<br><small style="font-weight:600; opacity:0.85;">کارڈ پیمنٹ</small>
-          </button>
           <button type="button" id="payOnlineBtn" class="cust-choice-btn" onclick="selectCustPaymentMethod('Online')">
             Online Payment<br><small style="font-weight:600; opacity:0.85;">آن لائن / ایزی پیسہ</small>
           </button>
@@ -1555,10 +1551,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>Staff</span>
         </button>
-        <button id="navAttendanceBtn" class="mini-nav-btn" onclick="switchSection('ATTENDANCE')" title="Staff Attendance (Present / Absent)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <span>Attendance</span>
-        </button>
         <button id="navSettingsBtn" class="mini-nav-btn" onclick="switchSection('SETTINGS')" title="Settings, Invoice Lookup, Security PIN & QR">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Settings</span>
@@ -1586,10 +1578,6 @@
             <span>Cash Received (Total)</span>
             <strong id="mCash">PKR 0.00</strong>
           </div>
-          <div class="metric-card sky">
-            <span>Card Payment (Total)</span>
-            <strong id="mCard">PKR 0.00</strong>
-          </div>
           <div class="metric-card purple">
             <span>Online Payment (Total)</span>
             <strong id="mOnline">PKR 0.00</strong>
@@ -1602,15 +1590,6 @@
             <span>Total Sales (Cumulative)</span>
             <strong id="mNet">PKR 0.00</strong>
           </div>
-        </div>
-
-        <!-- OWNER LIVE ATTENDANCE SNAPSHOT ON OWNER OVERVIEW -->
-        <div id="ownerAttendanceSummaryBox" class="box" style="border-color: var(--purple); display:none;">
-          <div class="box-head">
-            <h2 style="color:var(--purple);">Today's Staff Attendance Overview (Live Synced)</h2>
-            <button class="btn-purple btn-sm" onclick="switchSection('ATTENDANCE')">View Full Attendance History</button>
-          </div>
-          <div id="ownerTodayAttendanceStrip" style="font-size:13px; color:var(--text);"></div>
         </div>
 
         <!-- LIVE WAITER CALL ALERTS (HIDDEN FOR OWNER) -->
@@ -1668,7 +1647,7 @@
             <!-- COMPLETED ORDERS & SALES LOG (CUMULATIVE UNTIL OWNER RESET) -->
             <div class="box">
               <div class="box-head">
-                <h2>Completed Orders &amp; Sales Log (Cash / Card / Online — Cumulative)</h2>
+                <h2>Completed Orders &amp; Sales Log (Cash / Online — Cumulative)</h2>
               </div>
               <div class="table-scroll" style="max-height:360px; overflow-y:auto;">
                 <table>
@@ -1748,7 +1727,6 @@
                   <label for="paymentMethod" style="color:var(--brand); font-weight:700;">Payment Method</label>
                   <select id="paymentMethod">
                     <option value="Cash">Cash Payment</option>
-                    <option value="Card">Card Payment</option>
                     <option value="Online">Online Payment</option>
                   </select>
                 </div>
@@ -2057,8 +2035,7 @@
         <div class="box">
           <div class="box-head">
             <h2>Add New Staff Member</h2>
-            <button class="btn-purple btn-sm" onclick="switchSection('ATTENDANCE')">Go to Staff Attendance (Present / Absent)</button>
-          </div>
+            </div>
           <div class="row-4">
             <div>
               <label for="stName">Staff Full Name</label>
@@ -2091,8 +2068,7 @@
           <div class="box-head">
             <h2>Staff List — Paid / Unpaid, Suspend, Print Payroll &amp; Remove</h2>
             <div class="btn-group">
-              <button class="btn-purple btn-sm" onclick="switchSection('ATTENDANCE')">Open Attendance Sheet</button>
-              <button class="btn-outline btn-sm" onclick="resetMonthlySalaries()">Reset All to Unpaid</button>
+                <button class="btn-outline btn-sm" onclick="resetMonthlySalaries()">Reset All to Unpaid</button>
             </div>
           </div>
           <div class="table-scroll">
@@ -2112,64 +2088,6 @@
               <tbody id="staffRows"></tbody>
             </table>
           </div>
-        </div>
-      </div>
-
-      <!-- SECTION 5: STAFF ATTENDANCE (LOCKED ON SUBMIT • OWNER MONTHLY RESET) -->
-      <div id="sectionATTENDANCE" style="display:none;">
-        <div class="summary-strip">
-          <div class="metric-card sky">
-            <span>Selected Date</span>
-            <strong id="attSelectedDateCard">-</strong>
-          </div>
-          <div class="metric-card">
-            <span>Present Staff</span>
-            <strong id="attPresentCount">0</strong>
-          </div>
-          <div class="metric-card red">
-            <span>Absent Staff</span>
-            <strong id="attAbsentCount">0</strong>
-          </div>
-          <div class="metric-card amber">
-            <span>Submission Status</span>
-            <strong id="attLockStatusCard">Open / Editable</strong>
-          </div>
-        </div>
-
-        <div class="box" style="border-color: var(--purple);">
-          <div class="box-head">
-            <h2>Staff Daily Attendance (Present / Absent — Locked Permanently After Submit)</h2>
-            <div class="btn-group">
-              <label for="attendanceDatePicker" style="margin:0; align-self:center; font-weight:700; color:var(--info);">Select Date:</label>
-              <input id="attendanceDatePicker" type="date" style="width:auto; margin:0;" onchange="renderAttendanceSheet()" />
-              <button id="ownerResetAttendanceBtn" class="btn-red btn-sm" style="display:none;" onclick="resetMonthlyAttendanceOwnerOnly()">Reset Monthly Attendance (Owner Only)</button>
-            </div>
-          </div>
-
-          <div id="attendanceLockBanner" class="edit-mode-banner" style="display:none; border-color:var(--danger); color:var(--danger); background:rgba(239,68,68,0.12);">
-            <span id="attendanceLockBannerText">Attendance for this date is SUBMITTED &amp; PERMANENTLY LOCKED.</span>
-          </div>
-
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Staff ID</th>
-                  <th>Staff Name</th>
-                  <th>Role</th>
-                  <th>Duty Status</th>
-                  <th>Attendance (Present / Absent)</th>
-                </tr>
-              </thead>
-              <tbody id="attendanceRows"></tbody>
-            </table>
-          </div>
-
-          <div class="btn-group">
-            <button id="submitAttendanceBtn" class="btn-brand" onclick="submitDailyAttendance()">Submit &amp; Lock Attendance Permanently</button>
-            <button class="btn-outline" onclick="switchSection('STAFF')">Back to Staff List</button>
-          </div>
-          <div id="attendanceStatusMsg" class="ok-text"></div>
         </div>
       </div>
 
@@ -2200,7 +2118,6 @@
                     <tr><td>Takeaway</td><td id="countTakeaway">0</td><td id="revTakeaway">PKR 0.00</td></tr>
                     <tr><td>Home Delivery</td><td id="countDelivery">0</td><td id="revDelivery">PKR 0.00</td></tr>
                     <tr><td>Cash Payments</td><td id="countCash">0</td><td id="revCash">PKR 0.00</td></tr>
-                    <tr><td>Card Payments</td><td id="countCard">0</td><td id="revCard">PKR 0.00</td></tr>
                     <tr><td>Online Payments</td><td id="countOnline">0</td><td id="revOnline">PKR 0.00</td></tr>
                   </tbody>
                 </table>
@@ -2353,10 +2270,6 @@
                   <input id="updAdminPin" type="text" inputmode="numeric" maxlength="4" placeholder="Admin PIN" />
                 </div>
                 <div>
-                  <label for="updCashierPin">Cashier 4-Digit PIN</label>
-                  <input id="updCashierPin" type="text" inputmode="numeric" maxlength="4" placeholder="Cashier PIN" />
-                </div>
-                <div>
                   <label for="updWaiterPin">Waiter 4-Digit PIN</label>
                   <input id="updWaiterPin" type="text" inputmode="numeric" maxlength="4" placeholder="Waiter PIN" />
                 </div>
@@ -2373,10 +2286,6 @@
                   <input id="updAdminUser" type="text" placeholder="Admin user" />
                 </div>
                 <div>
-                  <label for="updCashierUser">Cashier Username</label>
-                  <input id="updCashierUser" type="text" placeholder="Cashier user" />
-                </div>
-                <div>
                   <label for="updWaiterUser">Waiter Username</label>
                   <input id="updWaiterUser" type="text" placeholder="Waiter user" />
                 </div>
@@ -2391,10 +2300,6 @@
                 <div>
                   <label for="updAdmin">New Admin Pass</label>
                   <input id="updAdmin" type="password" placeholder="Admin Pass" />
-                </div>
-                <div>
-                  <label for="updCashier">New Cashier Pass</label>
-                  <input id="updCashier" type="password" placeholder="Cashier Pass" />
                 </div>
                 <div>
                   <label for="updWaiter">New Waiter Pass</label>
@@ -2516,7 +2421,6 @@
       PASS: "ahb_pos_pass_v4",
       THEME: "ahb_pos_theme_v4",
       STAFF: "ahb_pos_staff_v4",
-      ATTENDANCE: "ahb_pos_attendance_v4",
       LOYALTY: "ahb_pos_loyalty_v4",
       LOYALTY_SEQ: "ahb_pos_loyalty_seq_v4",
       EXPENSES: "ahb_pos_expenses_v4",
@@ -2771,15 +2675,12 @@
     let auth = JSON.parse(localStorage.getItem(DB.PASS)) || {
       OWNER_USER: "owner",
       ADMIN_USER: "admin",
-      CASHIER_USER: "cashier",
       WAITER_USER: "waiter",
       OWNER: "owner123",
       ADMIN: "admin123",
-      CASHIER: "cashier123",
       WAITER: "waiter123",
       OWNER_PIN: "0000",
       ADMIN_PIN: "1111",
-      CASHIER_PIN: "2222",
       WAITER_PIN: "3333",
       LOGIN_MODE: "BOTH",
       RECOVERY_PIN: "7860"
@@ -2788,12 +2689,13 @@
     if (!auth.OWNER) auth.OWNER = "owner123";
     if (!auth.OWNER_PIN) auth.OWNER_PIN = "0000";
     if (!auth.ADMIN_USER) auth.ADMIN_USER = "admin";
-    if (!auth.CASHIER_USER) auth.CASHIER_USER = "cashier";
     if (!auth.WAITER_USER) auth.WAITER_USER = "waiter";
     if (!auth.WAITER) auth.WAITER = "waiter123";
     if (!auth.ADMIN_PIN) auth.ADMIN_PIN = "1111";
-    if (!auth.CASHIER_PIN) auth.CASHIER_PIN = "2222";
     if (!auth.WAITER_PIN) auth.WAITER_PIN = "3333";
+    delete auth.CASHIER_USER;
+    delete auth.CASHIER;
+    delete auth.CASHIER_PIN;
     if (!auth.LOGIN_MODE) auth.LOGIN_MODE = "BOTH";
     if (!auth.RECOVERY_PIN) auth.RECOVERY_PIN = "7860";
 
@@ -2803,8 +2705,6 @@
     let orders = JSON.parse(localStorage.getItem(DB.SALES)) || [];
     let orderCounter = localStorage.getItem(DB.ORDER_SEQ) !== null ? Number(localStorage.getItem(DB.ORDER_SEQ)) : 0;
     let staffList = JSON.parse(localStorage.getItem(DB.STAFF)) || [];
-    let attendanceRecords = JSON.parse(localStorage.getItem(DB.ATTENDANCE)) || {};
-    let draftAttendanceMap = {};
     let loyaltyList = JSON.parse(localStorage.getItem(DB.LOYALTY)) || [];
     let loyaltyCounter = localStorage.getItem(DB.LOYALTY_SEQ) !== null ? Number(localStorage.getItem(DB.LOYALTY_SEQ)) : 0;
     let expensesList = JSON.parse(localStorage.getItem(DB.EXPENSES)) || [];
@@ -2937,7 +2837,6 @@
       let matchedRole = null;
       if (enteredPin === String(auth.OWNER_PIN)) matchedRole = "OWNER";
       else if (enteredPin === String(auth.ADMIN_PIN)) matchedRole = "ADMIN";
-      else if (enteredPin === String(auth.CASHIER_PIN)) matchedRole = "CASHIER";
       else if (enteredPin === String(auth.WAITER_PIN)) matchedRole = "WAITER";
 
       if (!matchedRole) {
@@ -3012,7 +2911,6 @@
       localStorage.setItem(DB.ORDER_SEQ, String(orderCounter));
       localStorage.setItem(DB.PASS, JSON.stringify(auth));
       localStorage.setItem(DB.STAFF, JSON.stringify(staffList));
-      localStorage.setItem(DB.ATTENDANCE, JSON.stringify(attendanceRecords));
       localStorage.setItem(DB.LOYALTY, JSON.stringify(loyaltyList));
       localStorage.setItem(DB.LOYALTY_SEQ, String(loyaltyCounter));
       localStorage.setItem(DB.EXPENSES, JSON.stringify(expensesList));
@@ -3087,15 +2985,12 @@
         auth = {
           OWNER_USER: data.auth.OWNER_USER || "owner",
           ADMIN_USER: data.auth.ADMIN_USER || "admin",
-          CASHIER_USER: data.auth.CASHIER_USER || "cashier",
           WAITER_USER: data.auth.WAITER_USER || "waiter",
           OWNER: data.auth.OWNER || "owner123",
           ADMIN: data.auth.ADMIN || "admin123",
-          CASHIER: data.auth.CASHIER || "cashier123",
           WAITER: data.auth.WAITER || "waiter123",
           OWNER_PIN: data.auth.OWNER_PIN || "0000",
           ADMIN_PIN: data.auth.ADMIN_PIN || "1111",
-          CASHIER_PIN: data.auth.CASHIER_PIN || "2222",
           WAITER_PIN: data.auth.WAITER_PIN || "3333",
           LOGIN_MODE: data.auth.LOGIN_MODE || "BOTH",
           RECOVERY_PIN: data.auth.RECOVERY_PIN || "7860"
@@ -3103,13 +2998,6 @@
         applyLoginScreenModeUI();
       }
       if (Array.isArray(data.staffList)) staffList = data.staffList;
-      if (data.attendanceRecords && typeof data.attendanceRecords === "object") {
-        if (data.attendanceResetEpoch && data.attendanceResetEpoch > (attendanceRecords._resetEpoch || 0)) {
-          attendanceRecords = { ...data.attendanceRecords, _resetEpoch: data.attendanceResetEpoch };
-        } else {
-          attendanceRecords = { ...attendanceRecords, ...data.attendanceRecords };
-        }
-      }
       if (Array.isArray(data.loyaltyList)) loyaltyList = data.loyaltyList;
       if (typeof data.loyaltyCounter === "number") {
         loyaltyCounter = Math.max(loyaltyCounter, data.loyaltyCounter);
@@ -3228,9 +3116,6 @@
                 if (typeof existingRemote.expenseCounter === "number" && existingRemote.expenseCounter > expenseCounter) {
                   expenseCounter = existingRemote.expenseCounter;
                 }
-                if (existingRemote.attendanceRecords) {
-                  attendanceRecords = { ...existingRemote.attendanceRecords, ...attendanceRecords };
-                }
                 if (Array.isArray(existingRemote.tableOrderQueue)) {
                   const mergedQ = [...tableOrderQueue];
                   existingRemote.tableOrderQueue.forEach(rq => {
@@ -3257,8 +3142,6 @@
           orderCounter,
           auth,
           staffList,
-          attendanceRecords,
-          attendanceResetEpoch: attendanceRecords._resetEpoch || 0,
           loyaltyList,
           loyaltyCounter,
           expensesList,
@@ -4190,7 +4073,6 @@
       custSelectedPaymentMethod = payVal;
       document.getElementById("payCashBtn").classList.toggle("pay-active", payVal === "Cash");
       document.getElementById("payOnlineBtn").classList.toggle("pay-active", payVal === "Online");
-      document.getElementById("payCardBtn").classList.toggle("pay-active", payVal === "Card");
 
       const summaryEl = document.getElementById("custSummaryPayment");
       if (summaryEl) summaryEl.textContent = payVal + " Payment";
@@ -4542,7 +4424,7 @@
         const itemsSummary = tq.items.map(i => `[${i.code}] ${i.name} x${i.qty}`).join(", ");
         const serviceTag = tq.orderType || "Dine-In";
         const payTag = tq.paymentMethod || "Cash";
-        const payClass = payTag === "Card" ? "pill-card" : (payTag === "Online" ? "pill-online" : "pill-paid");
+        const payClass = payTag === "Online" ? "pill-online" : "pill-paid";
         const isWaiter = tq.sourceType === "WAITER";
         const isWa = tq.sourceType === "WHATSAPP";
         const sourceBadge = isWaiter
@@ -5123,7 +5005,6 @@
       let targetRole = null;
       if (currentUsername === String(auth.OWNER_USER).toLowerCase()) targetRole = "OWNER";
       else if (currentUsername === String(auth.ADMIN_USER).toLowerCase()) targetRole = "ADMIN";
-      else if (currentUsername === String(auth.CASHIER_USER).toLowerCase()) targetRole = "CASHIER";
       else if (currentUsername === String(auth.WAITER_USER).toLowerCase()) targetRole = "WAITER";
 
       if (!targetRole) {
@@ -5155,7 +5036,6 @@
         const otherUsers = [
           targetRole !== "OWNER" ? String(auth.OWNER_USER).toLowerCase() : null,
           targetRole !== "ADMIN" ? String(auth.ADMIN_USER).toLowerCase() : null,
-          targetRole !== "CASHIER" ? String(auth.CASHIER_USER).toLowerCase() : null,
           targetRole !== "WAITER" ? String(auth.WAITER_USER).toLowerCase() : null
         ].filter(Boolean);
 
@@ -5175,7 +5055,6 @@
         const otherPins = [
           targetRole !== "OWNER" ? String(auth.OWNER_PIN) : null,
           targetRole !== "ADMIN" ? String(auth.ADMIN_PIN) : null,
-          targetRole !== "CASHIER" ? String(auth.CASHIER_PIN) : null,
           targetRole !== "WAITER" ? String(auth.WAITER_PIN) : null
         ].filter(Boolean);
         if (otherPins.includes(newQuickPin)) {
@@ -5218,13 +5097,11 @@
 
       const ownerUserLower = String(auth.OWNER_USER || "owner").toLowerCase();
       const adminUserLower = String(auth.ADMIN_USER || "admin").toLowerCase();
-      const cashierUserLower = String(auth.CASHIER_USER || "cashier").toLowerCase();
       const waiterUserLower = String(auth.WAITER_USER || "waiter").toLowerCase();
 
       let matchedRole = null;
       if (rawUser === ownerUserLower) matchedRole = "OWNER";
       else if (rawUser === adminUserLower) matchedRole = "ADMIN";
-      else if (rawUser === cashierUserLower) matchedRole = "CASHIER";
       else if (rawUser === waiterUserLower) matchedRole = "WAITER";
 
       if (!matchedRole) {
@@ -5329,9 +5206,6 @@
       if (expDateEl) expDateEl.value = todayIso;
       const profitMonthEl = document.getElementById("profitLookupMonth");
       if (profitMonthEl) profitMonthEl.value = getCurrentMonthIso();
-      const attDateEl = document.getElementById("attendanceDatePicker");
-      if (attDateEl) attDateEl.value = todayIso;
-
       loadPeripheralUi();
       generateTableQrCode();
       switchSection("POS");
@@ -5373,20 +5247,17 @@
       document.getElementById("sectionEXPENSES").style.display = sec === "EXPENSES" ? "block" : "none";
       document.getElementById("sectionLOYALTY").style.display = sec === "LOYALTY" ? "block" : "none";
       document.getElementById("sectionSTAFF").style.display = sec === "STAFF" ? "block" : "none";
-      document.getElementById("sectionATTENDANCE").style.display = sec === "ATTENDANCE" ? "block" : "none";
       document.getElementById("sectionSETTINGS").style.display = sec === "SETTINGS" ? "block" : "none";
 
       document.getElementById("navPosBtn").classList.toggle("active", sec === "POS");
       document.getElementById("navExpensesBtn").classList.toggle("active", sec === "EXPENSES");
       document.getElementById("navLoyaltyBtn").classList.toggle("active", sec === "LOYALTY");
       document.getElementById("navStaffBtn").classList.toggle("active", sec === "STAFF");
-      document.getElementById("navAttendanceBtn").classList.toggle("active", sec === "ATTENDANCE");
       document.getElementById("navSettingsBtn").classList.toggle("active", sec === "SETTINGS");
 
       if (sec === "EXPENSES") renderExpenses();
       if (sec === "LOYALTY") renderLoyalty();
       if (sec === "STAFF") renderStaff();
-      if (sec === "ATTENDANCE") renderAttendanceSheet();
       if (sec === "SETTINGS") {
         loadPeripheralUi();
         renderOrderAnalytics();
@@ -5771,7 +5642,6 @@
       let cTake = 0, rTake = 0;
       let cDel = 0, rDel = 0;
       let cCash = 0, rCash = 0;
-      let cCard = 0, rCard = 0;
       let cOnl = 0, rOnl = 0;
 
       activeOrders.forEach(o => {
@@ -5787,9 +5657,7 @@
           cDine++; rDine += amt;
         }
 
-        if (pm === "Card") {
-          cCard++; rCard += amt;
-        } else if (pm === "Online") {
+        if (pm === "Online") {
           cOnl++; rOnl += amt;
         } else {
           cCash++; rCash += amt;
@@ -5805,8 +5673,6 @@
       setTxt("revDelivery", "PKR " + rDel.toFixed(2));
       setTxt("countCash", String(cCash));
       setTxt("revCash", "PKR " + rCash.toFixed(2));
-      setTxt("countCard", String(cCard));
-      setTxt("revCard", "PKR " + rCard.toFixed(2));
       setTxt("countOnline", String(cOnl));
       setTxt("revOnline", "PKR " + rOnl.toFixed(2));
     }
@@ -5817,10 +5683,6 @@
 
       const cashTotal = validOrders
         .filter(o => (o.paymentMethod || "Cash") === "Cash")
-        .reduce((s, o) => s + Number(o.total || 0), 0);
-
-      const cardTotal = validOrders
-        .filter(o => o.paymentMethod === "Card")
         .reduce((s, o) => s + Number(o.total || 0), 0);
 
       const onlineTotal = validOrders
@@ -5835,7 +5697,6 @@
 
       document.getElementById("mOrders").textContent = validOrders.length;
       document.getElementById("mCash").textContent = "PKR " + cashTotal.toFixed(2);
-      document.getElementById("mCard").textContent = "PKR " + cardTotal.toFixed(2);
       document.getElementById("mOnline").textContent = "PKR " + onlineTotal.toFixed(2);
       document.getElementById("mDiscountToday").textContent = "PKR " + totalDiscount.toFixed(2);
       document.getElementById("mNet").textContent = "PKR " + netSalesTotal.toFixed(2);
@@ -5851,7 +5712,7 @@
 
       [...orders].reverse().forEach(o => {
         const pm = o.paymentMethod || "Cash";
-        const pillClass = pm === "Card" ? "pill-card" : (pm === "Online" ? "pill-online" : "pill-paid");
+        const pillClass = pm === "Online" ? "pill-online" : "pill-paid";
         const discVal = Number(o.discount || 0);
         const isCancelled = Boolean(o.cancelled);
         const tr = document.createElement("tr");
@@ -6097,19 +5958,6 @@
       const st = staffList.find(s => s.id === staffId);
       if (!st) return;
 
-      const todayIso = getTodayIso();
-      const monthPrefix = todayIso.slice(0, 7);
-      let presentDays = 0;
-      let absentDays = 0;
-
-      Object.keys(attendanceRecords).forEach(dateKey => {
-        if (dateKey.startsWith(monthPrefix) && attendanceRecords[dateKey]?.submitted && attendanceRecords[dateKey]?.records) {
-          const val = attendanceRecords[dateKey].records[st.id];
-          if (val === "Present") presentDays++;
-          else if (val === "Absent") absentDays++;
-        }
-      });
-
       const slipHtml = `
         <div class="center line-dash">
           <div class="bold" style="font-size:14px;">${RESTAURANT_INFO.name}</div>
@@ -6123,7 +5971,6 @@
           <div><strong>Position:</strong> ${st.role}</div>
           <div><strong>Mobile:</strong> ${st.phone}</div>
           <div><strong>Duty Status:</strong> ${st.suspended ? "SUSPENDED" : "ACTIVE"}</div>
-          <div><strong>Month (${monthPrefix}):</strong> Present: ${presentDays} | Absent: ${absentDays}</div>
           <div><strong>Print Date:</strong> ${todayIso}</div>
         </div>
         <div class="line-solid" style="font-size:11.5px;">
@@ -6191,7 +6038,7 @@
       document.getElementById("sPayrollSummary").textContent = `${paidCount} Paid / ${unpaidCount} Unpaid`;
     }
 
-    /* STAFF ATTENDANCE (PRESENT / ABSENT • LOCKED AFTER SUBMIT • OWNER MONTHLY RESET) */
+    /* STAFF ATTENDANCE REMOVED */
     function renderOwnerAttendanceSummary() {
       const strip = document.getElementById("ownerTodayAttendanceStrip");
       if (!strip) return;
@@ -6349,8 +6196,6 @@
         return;
       }
       if (!confirm("OWNER CONFIRMATION: Reset ALL monthly staff attendance records so a fresh month can start?")) return;
-      attendanceRecords = { _resetEpoch: Date.now() };
-      draftAttendanceMap = {};
       renderAttendanceSheet();
       renderOwnerAttendanceSummary();
       await syncStore(false);
@@ -6409,60 +6254,53 @@
 
       const oPin = isOwner ? document.getElementById("updOwnerPin").value.trim() : auth.OWNER_PIN;
       const aPin = document.getElementById("updAdminPin").value.trim();
-      const cPin = document.getElementById("updCashierPin").value.trim();
       const wPin = document.getElementById("updWaiterPin").value.trim();
 
       const oUser = isOwner ? document.getElementById("updOwnerUser").value.trim() : auth.OWNER_USER;
       const aUser = document.getElementById("updAdminUser").value.trim();
-      const cUser = document.getElementById("updCashierUser").value.trim();
       const wUser = document.getElementById("updWaiterUser").value.trim();
 
       const oPass = isOwner ? document.getElementById("updOwner").value.trim() : "";
       const aPass = document.getElementById("updAdmin").value.trim();
-      const cPass = document.getElementById("updCashier").value.trim();
       const wPass = document.getElementById("updWaiter").value.trim();
       const pin = document.getElementById("updPin").value.trim();
       const msg = document.getElementById("passMsg");
 
-      if ((isOwner && oPin && !/^\d{4}$/.test(oPin)) || (aPin && !/^\d{4}$/.test(aPin)) || (cPin && !/^\d{4}$/.test(cPin)) || (wPin && !/^\d{4}$/.test(wPin))) {
+      if ((isOwner && oPin && !/^\d{4}$/.test(oPin)) || (aPin && !/^\d{4}$/.test(aPin)) || (wPin && !/^\d{4}$/.test(wPin))) {
         msg.style.color = "var(--danger)";
         msg.textContent = "All Quick Login PINs must be exactly 4 digits.";
         return;
       }
 
-      const pinSet = new Set([oPin || auth.OWNER_PIN, aPin || auth.ADMIN_PIN, cPin || auth.CASHIER_PIN, wPin || auth.WAITER_PIN]);
-      if (pinSet.size < 4) {
+      const pinSet = new Set([oPin || auth.OWNER_PIN, aPin || auth.ADMIN_PIN, wPin || auth.WAITER_PIN]);
+      if (pinSet.size < 3) {
         msg.style.color = "var(--danger)";
-        msg.textContent = "Owner, Admin, Cashier, and Waiter must each have a unique 4-digit PIN.";
+        msg.textContent = "Owner, Admin, and Waiter must each have a unique 4-digit PIN.";
         return;
       }
 
       if (isOwner && oPin) auth.OWNER_PIN = oPin;
       if (aPin) auth.ADMIN_PIN = aPin;
-      if (cPin) auth.CASHIER_PIN = cPin;
       if (wPin) auth.WAITER_PIN = wPin;
 
       if (isOwner && oUser) auth.OWNER_USER = oUser;
       if (aUser) auth.ADMIN_USER = aUser;
-      if (cUser) auth.CASHIER_USER = cUser;
       if (wUser) auth.WAITER_USER = wUser;
 
       if (isOwner && oPass.length >= 4) auth.OWNER = oPass;
       if (aPass.length >= 4) auth.ADMIN = aPass;
-      if (cPass.length >= 4) auth.CASHIER = cPass;
       if (wPass.length >= 4) auth.WAITER = wPass;
       if (pin.length >= 4) auth.RECOVERY_PIN = pin;
 
       document.getElementById("updOwner").value = "";
       document.getElementById("updAdmin").value = "";
-      document.getElementById("updCashier").value = "";
       document.getElementById("updWaiter").value = "";
 
       await syncStore(false);
       msg.style.color = "var(--brand)";
       msg.textContent = isOwner
-        ? "All Owner, Admin, Cashier & Waiter credentials & PINs updated!"
-        : "Admin, Cashier & Waiter credentials & PINs updated! (Owner credentials remain protected).";
+        ? "All Owner, Admin & Waiter credentials & PINs updated!"
+        : "Admin & Waiter credentials & PINs updated! (Owner credentials remain protected).";
     }
 
     function downloadSalesCsv() {
